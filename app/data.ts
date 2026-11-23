@@ -36,6 +36,15 @@ export type Article = {
 // ─── MANDATS ────────────────────────────────────────────────────────────────
 export const MANDATS: Mandat[] = [
   {
+    id: 235, slug: 'studio-sallaz-lausanne', titre: 'Studio 1 pièce', lieu: 'Lausanne',
+    prix: "375'000", pieces: '1', surface: '32 m²', terrain: '-', categorie: 'en_vente',
+    img: '/photos/studio-sallaz-lausanne/01.jpg',
+    photos: [
+      '/photos/studio-sallaz-lausanne/01.jpg','/photos/studio-sallaz-lausanne/02.jpg','/photos/studio-sallaz-lausanne/03.jpg','/photos/studio-sallaz-lausanne/04.jpg','/photos/studio-sallaz-lausanne/05.jpg'
+    ],
+    description: "Dans le quartier résidentiel et verdoyant de La Sallaz, à Lausanne, ce studio d'une pièce occupe le 1er étage d'un petit immeuble de 1984. Un séjour clair de 20 m², une cuisine fermée, une salle de bains, et un balcon ouvert sur un jardin arboré de près de 1'500 m². Cave et place de parc extérieure en droit d'usage exclusif. Un bien compact et bien situé, à deux pas des transports et du CHUV : idéal pour un premier achat ou un investissement, l'appartement étant actuellement loué."
+  },
+  {
     id: 234, slug: 'maison-grandvaux', titre: 'Maison individuelle', lieu: 'Grandvaux',
     prix: "2'590'000", pieces: '4.5', surface: '173 m²', terrain: "1'582 m²", categorie: 'en_vente',
     img: '/photos/maison-grandvaux/01.jpg',
@@ -242,13 +251,6 @@ export const MANDATS: Mandat[] = [
     videoDate: '2026-07-26',
     photos: ['/photos/gland-buis/DJI_20260115164414_0005_D.jpg','/photos/gland-buis/IMG_6123.jpg','/photos/gland-buis/IMG_6129.jpg','/photos/gland-buis/IMG_6134.jpg','/photos/gland-buis/IMG_6137.jpg','/photos/gland-buis/IMG_6140.jpg','/photos/gland-buis/IMG_6141.jpg','/photos/gland-buis/IMG_6143.jpg','/photos/gland-buis/IMG_6147.jpg','/photos/gland-buis/IMG_6148.jpg','/photos/gland-buis/IMG_6150.jpg','/photos/gland-buis/IMG_6151.jpg','/photos/gland-buis/IMG_6152.jpg','/photos/gland-buis/IMG_6153.jpg','/photos/gland-buis/IMG_6154.jpg','/photos/gland-buis/IMG_6155.jpg'],
     description: "Maison jumelée d'exception à Gland. Architecture contemporaine, volumes généreux et finitions soignées. Terrasse, jardin privatif et vue dégagée."
-  },
-  {
-    id: 3, slug: 'immeuble-glion', titre: 'Immeuble locatif', lieu: 'Glion',
-    prix: "2'420'000", pieces: '-', surface: '-', terrain: '-', categorie: 'en_vente',
-    composition: '4 appartements',
-    img: '', photos: [],
-    description: "Immeuble locatif situé à Glion, dans un cadre exceptionnel surplombant le Léman. Vue panoramique sur le lac et les Alpes."
   },
   {
     id: 4, slug: 'immeuble-lausanne-levant', titre: 'Immeuble locatif', lieu: 'Lausanne',
