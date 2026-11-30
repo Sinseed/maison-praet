@@ -36,6 +36,15 @@ export type Article = {
 // ─── MANDATS ────────────────────────────────────────────────────────────────
 export const MANDATS: Mandat[] = [
   {
+    id: 236, slug: 'appartement-duillier', titre: 'Appartement 4.5 pièces', lieu: 'Duillier',
+    prix: "1'390'000", pieces: '4.5', surface: '131 m²', terrain: '-', categorie: 'en_vente',
+    img: '/photos/appartement-duillier/01.jpg',
+    photos: [
+      '/photos/appartement-duillier/01.jpg','/photos/appartement-duillier/02.jpg','/photos/appartement-duillier/03.jpg','/photos/appartement-duillier/04.jpg','/photos/appartement-duillier/05.jpg','/photos/appartement-duillier/06.jpg','/photos/appartement-duillier/07.jpg','/photos/appartement-duillier/08.jpg'
+    ],
+    description: "Sur les hauts de Nyon, Duillier a gardé son rythme de village, à quatre kilomètres du centre et à égale distance du lac et du pied du Jura. Au premier étage d'une petite résidence de 1999 desservie par ascenseur, cet appartement de 4.5 pièces déploie 131 m² autour d'un séjour de près de 40 m² ouvert sur la cuisine et prolongé par un balcon couvert de 12.5 m² orienté sud-ouest, qui se vit comme une pièce de plus de mai à octobre. Trois chambres de 18, 13 et 11 m², une salle de bains et une salle de douche, de nombreux rangements intégrés. Au pied de l'immeuble, une parcelle de jardin en usage exclusif réservée au potager : un luxe rare en appartement. Cave privative et deux places de parc intérieures (CHF 60'000.- en sus). École au village, commerces et gare de Nyon à cinq minutes, Genève et Lausanne à moins d'une demi-heure."
+  },
+  {
     id: 235, slug: 'studio-sallaz-lausanne', titre: 'Studio 1 pièce', lieu: 'Lausanne',
     prix: "375'000", pieces: '1', surface: '32 m²', terrain: '-', categorie: 'en_vente',
     img: '/photos/studio-sallaz-lausanne/01.jpg',
