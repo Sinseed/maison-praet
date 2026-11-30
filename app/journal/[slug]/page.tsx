@@ -1,5 +1,5 @@
 import { Metadata } from 'next'
-import Link from 'next/link'
+import { notFound } from 'next/navigation'
 import Image from 'next/image'
 import { Phone } from 'lucide-react'
 import { ARTICLES } from '../../data'
@@ -69,14 +69,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const { slug } = await params
   const article = ARTICLES.find(a => a.slug === slug)
 
-  if (!article) return (
-    <div className="min-h-screen bg-brand-dark flex items-center justify-center">
-      <div className="text-center">
-        <p className="font-display text-3xl text-white mb-4">Article introuvable</p>
-        <Link href="/journal" className="font-body text-brand-gold hover:underline">Retour au journal</Link>
-      </div>
-    </div>
-  )
+  // Slug d'article inexistant : vrai 404 HTTP plutôt qu'une page 200 (Soft 404).
+  if (!article) notFound()
 
   const faqItems = extractFAQ(article.contenu)
 

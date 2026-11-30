@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowLeft, Phone, Mail } from 'lucide-react'
 import { MANDATS } from '../../data'
@@ -45,14 +46,9 @@ export default async function BienPage({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const bien = MANDATS.find(m => m.slug === slug)
 
-  if (!bien) return (
-    <div className="min-h-screen bg-brand-dark flex items-center justify-center">
-      <div className="text-center">
-        <p className="font-display text-3xl text-white mb-4">Bien introuvable</p>
-        <Link href="/#nosbiens" className="font-body text-brand-gold hover:underline">Retour aux biens</Link>
-      </div>
-    </div>
-  )
+  // Slug inexistant (bien retiré/vendu puis supprimé) : vrai 404 HTTP, pas une
+  // page 200 « introuvable » — sinon Google la classe en Soft 404.
+  if (!bien) notFound()
 
 
   // Schema.org VideoObject : permet à Google d'indexer le teaser et d'afficher

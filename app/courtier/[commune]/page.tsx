@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowLeft, Phone, Mail, ArrowRight } from 'lucide-react'
@@ -41,14 +42,8 @@ export default async function CommunePage({ params }: { params: Promise<{ commun
   const { commune } = await params
   const c = COMMUNES_SEO.find(x => x.slug === commune)
 
-  if (!c) return (
-    <div className="min-h-screen bg-brand-dark flex items-center justify-center">
-      <div className="text-center">
-        <p className="font-display text-3xl text-white mb-4">Commune introuvable</p>
-        <Link href="/" className="font-body text-brand-gold hover:underline">Retour à l'accueil</Link>
-      </div>
-    </div>
-  )
+  // Commune hors périmètre SEO : vrai 404 HTTP plutôt qu'une page 200 (Soft 404).
+  if (!c) notFound()
 
   // ── Transactions documentées dans cette commune (source unique : MANDATS) ──
   const dansCommune = MANDATS.filter(m => m.lieu.toLowerCase().includes(c.nom.toLowerCase()))
