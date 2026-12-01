@@ -225,7 +225,7 @@ export default function SeoLanding({ landing: l }: { landing: LandingSEO }) {
                 Parlons de <span className="italic text-brand-gold">votre projet</span>
               </h2>
               <p className="font-body text-brand-muted leading-relaxed">
-                Rapport PDF en 48h, fondé sur les données réelles du marché vaudois. Sans engagement.
+                Rapport PDF écrit et argumenté, fondé sur les données réelles du marché vaudois. Sans engagement.
               </p>
             </div>
             <div className="space-y-4">

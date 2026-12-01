@@ -299,7 +299,7 @@ export default async function CommunePage({ params }: { params: Promise<{ commun
                 Quelle est la valeur<br /><span className="italic text-brand-gold">de votre bien à {c.nom} ?</span>
               </h2>
               <p className="font-body text-brand-muted leading-relaxed">
-                Rapport PDF en 48h. Fondé sur les données réelles du marché vaudois et les transactions récentes à {c.nom}. Sans engagement.
+                Rapport PDF écrit et argumenté, fondé sur les données réelles du marché vaudois et les transactions récentes à {c.nom}. Sans engagement.
               </p>
             </div>
             <div className="space-y-4">

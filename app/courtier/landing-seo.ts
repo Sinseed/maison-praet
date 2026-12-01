@@ -168,14 +168,14 @@ export const LANDINGS: Record<string, LandingSEO> = {
       {
         titre: 'Un rapport que vous pouvez défendre',
         corps: [
-          "Vous recevez un rapport écrit, en 48 heures, gratuit et sans engagement. Il vous sert à fixer votre prix, mais aussi à tenir ce prix face à un acquéreur qui négocie, car chaque valeur y est justifiée.",
+          "Vous recevez un rapport écrit, gratuit et sans engagement. Il vous sert à fixer votre prix, mais aussi à tenir ce prix face à un acquéreur qui négocie, car chaque valeur y est justifiée.",
           "Fixer le bon prix dès le premier jour reste la meilleure stratégie de vente : un bien juste estimé attire, un bien surévalué s'enlise.",
         ],
       },
     ],
     faq: [
       { q: "L'estimation immobilière est-elle gratuite ?", a: "Oui. J'estime votre bien à Lausanne gratuitement et sans engagement. Vous restez libre de la suite, que vous vendiez avec moi ou non." },
-      { q: "En combien de temps reçoit-on l'estimation ?", a: "Je remets un rapport écrit dans un délai indicatif de 48 heures après la visite du bien, une fois les informations nécessaires réunies." },
+      { q: "En combien de temps reçoit-on l'estimation ?", a: "Je remets un rapport écrit une fois les informations nécessaires réunies. Le délai dépend du bien : quelques jours pour une villa ou un appartement, davantage pour un immeuble de rendement ou un dossier qui demande une véritable expertise. Nous le fixons ensemble lors de notre premier échange." },
       { q: "Sur quoi se base votre estimation ?", a: "Sur trois méthodes croisées (valeur intrinsèque, valeur de rendement, valeur vénale) et sur les transactions comparables récentes dans le quartier. Chaque valeur est détaillée ligne par ligne dans le rapport." },
       { q: "Une estimation en ligne ne suffit-elle pas ?", a: "Non. Un estimateur automatique ignore l'état réel du bien, son environnement et ses charges. À Lausanne, où les prix varient fortement d'un quartier à l'autre, seule une estimation sur place est fiable." },
     ],

@@ -65,7 +65,7 @@ export function GET() {
   l.push(`- [À propos de Thomas Praet](${BASE}/a-propos): parcours, diplôme USPI, chiffres clés, zone d'activité.`)
   l.push(`- [Méthode de courtage](${BASE}/methode): les 7 étapes, du premier rendez-vous à la signature chez le notaire.`)
   l.push(`- [Track record](${BASE}/track-record): ${CHIFFRES.ventes} ventes signées, ${CHIFFRES.mandats} mandats documentés, ${CHIFFRES.communes} communes, CHF ${(CHIFFRES.volume / 1_000_000).toFixed(1)}M sous mandat.`)
-  l.push(`- [Estimation gratuite](${BASE}/estimation): rapport PDF en 48h, trois méthodes d'évaluation, sans engagement.`)
+  l.push(`- [Estimation gratuite](${BASE}/estimation): rapport PDF écrit, trois méthodes d'évaluation, délai adapté au bien, sans engagement.`)
   l.push(`- [Journal](${BASE}/journal): guides et analyses du marché immobilier vaudois.`)
   l.push('')
 

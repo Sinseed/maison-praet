@@ -221,7 +221,7 @@ function EstimationCTA() {
             <span className="italic text-brand-gold">de votre bien ?</span>
           </h2>
           <p className="font-body text-brand-muted mt-5 leading-relaxed">
-            Rapport PDF en 48h. Fondé sur les données réelles du marché vaudois. Sans engagement.
+            Rapport PDF écrit et argumenté, fondé sur les données réelles du marché vaudois. Sans engagement.
           </p>
         </div>
         <div className="shrink-0">

@@ -1968,7 +1968,7 @@ L'intérêt reste intact, mais les marges se sont resserrées. Côté immeubles 
 
 ## Est-ce le bon moment pour vendre son bien cet automne ?
 
-Oui, à condition d'être bien préparé. Le marché récompense la préparation et sanctionne l'approximation. Si votre bien est en bon état, correctement documenté et affiché à son juste prix, l'automne est une bonne fenêtre : les acquéreurs sérieux reviennent après l'été, et la concurrence entre annonces reste faible avant les fêtes. Le seul vrai risque n'est pas le marché, c'est de surévaluer son bien "pour voir" et de brûler les premières semaines, celles qui comptent le plus. Un prix juste dès le premier jour reste, aujourd'hui encore, la meilleure stratégie de vente.`,
+Oui, à condition d'être bien préparé, en gardant à l'esprit que la fenêtre la plus porteuse de l'année reste le printemps. Le marché récompense la préparation et sanctionne l'approximation. Si votre bien est en bon état, correctement documenté et affiché à son juste prix, l'automne permet de vendre dans de bonnes conditions : les acquéreurs sérieux reviennent après l'été, et la concurrence entre annonces reste limitée avant les fêtes. Si rien ne presse et que votre bien se montre sous son meilleur jour au printemps, grand jardin ou belle lumière, viser cette saison a du sens. Mais le vrai risque, en toute saison, n'est pas le marché : c'est de surévaluer son bien "pour voir" et de brûler les premières semaines, celles qui comptent le plus. Un prix juste dès le premier jour reste, aujourd'hui encore, la meilleure stratégie de vente.`,
     cta: "Vous vous demandez si c'est le bon moment pour votre bien ? Contactez-moi pour un avis honnête, chiffres à l'appui."
   },
   {
@@ -2094,15 +2094,15 @@ Ce délai n'est pas une lenteur : il laisse au vendeur le temps d'organiser son 
 
 ## Le printemps est-il vraiment la meilleure saison pour vendre ?
 
-Oui et non. Le printemps amène plus d'acquéreurs sur le marché : les jardins sont en fleurs, la lumière est belle, les familles veulent emménager avant la rentrée. Mais il amène aussi plus de biens concurrents. Votre annonce se retrouve noyée parmi beaucoup d'autres, et l'acheteur a l'embarras du choix.
+Oui, dans la plupart des cas c'est la meilleure saison pour mettre un bien en vente. Le printemps amène plus d'acquéreurs sur le marché : les jardins sont en fleurs, la lumière est belle, les familles veulent emménager avant la rentrée. Il amène aussi davantage de biens concurrents, mais le surcroît de demande l'emporte le plus souvent. Si vous avez le choix du calendrier, c'est la fenêtre à viser en priorité.
 
-Autrement dit, plus de demande, mais plus d'offre : les deux se compensent largement. La saison n'est pas le facteur décisif qu'on croit.
+Cela dit, la saison n'est pas le seul facteur, ni toujours le facteur décisif : un bien bien préparé et affiché à son juste prix se vend en toute saison.
 
 ## Quels sont les avantages de vendre en hiver ?
 
 Moins de concurrence et des acheteurs plus sérieux. En hiver, il y a nettement moins de biens sur le marché vaudois : votre bien ressort davantage. Et ceux qui visitent en décembre ou en janvier ne le font pas pour se promener : ce sont des acquéreurs motivés, souvent avec un projet et un financement déjà avancés.
 
-Un bien bien préparé, mis en hiver face à peu de concurrence et à des acheteurs décidés, se vend souvent plus vite qu'au cœur d'un printemps saturé.
+Un bien bien préparé, mis en hiver face à peu de concurrence et à des acheteurs décidés, se vend souvent plus vite qu'on ne l'imagine.
 
 ## Un bien se vend-il moins cher en hiver ?
 
@@ -2112,15 +2112,15 @@ L'idée reçue du "rabais d'hiver" vient de vendeurs pressés qui bradent en fin
 
 ## Faut-il attendre le printemps si mon bien a un grand jardin ?
 
-C'est le seul cas où la saison compte vraiment. Pour une villa dont l'extérieur est l'atout majeur, un jardin détrempé ou sous la neige vend moins bien le potentiel. Mais la solution n'est pas d'attendre six mois : il suffit d'utiliser des photos prises à la belle saison, ou des images par drone, et de mettre le bien en avant malgré l'hiver.
+C'est le cas où la saison compte le plus, et où viser le printemps a tout son sens. Pour une villa dont l'extérieur est l'atout majeur, un jardin détrempé ou sous la neige vend mal le potentiel. Si vous pouvez attendre la belle saison sans contrainte, c'est souvent le bon choix. Si vous ne le pouvez pas, la solution existe : utiliser des photos prises au printemps ou en été, ou des images par drone, et mettre le bien en avant malgré l'hiver.
 
-Reporter une vente de plusieurs mois "pour le printemps" fait perdre un temps précieux, pendant lequel votre situation ou le marché peuvent changer. Mieux vaut bien présenter en hiver qu'attendre une saison idéale qui n'existe pas vraiment.
+Reporter une vente de plusieurs mois sans raison fait perdre un temps précieux, pendant lequel votre situation ou le marché peuvent changer. L'idéal : préparer son dossier dès maintenant pour être prêt à viser le printemps, ou vendre plus tôt si votre projet l'exige.
 
 ## Au fond, qu'est-ce qui compte le plus ?
 
 Le juste prix et la préparation, bien avant la saison. Un bien correctement estimé, bien présenté et accompagné se vend en toute saison ; un bien surévalué stagne aussi bien en mai qu'en janvier, et [chaque semaine en ligne lui coûte en crédibilité](/journal/pourquoi-votre-bien-ne-se-vend-pas).
 
-Mon conseil : ne calez pas votre décision sur le calendrier, mais sur votre projet de vie et sur l'état de préparation de votre dossier. Si vous êtes prêt en novembre, vendez en novembre. La bonne saison pour vendre, c'est quand votre bien est prêt à l'être.`,
+Mon conseil : le printemps reste la meilleure saison pour vendre, et si vous en avez la possibilité, c'est la fenêtre à viser. Mais ne subordonnez pas tout au calendrier : un bien prêt, au juste prix et bien présenté, se vend aussi en hiver. L'essentiel est d'être prêt, puis de choisir le bon moment selon votre projet, plutôt que de reporter par réflexe.`,
     cta: "Vous hésitez sur le moment de mettre votre bien en vente ? Parlons-en, je vous donne un avis franc selon votre situation."
   },
   {
