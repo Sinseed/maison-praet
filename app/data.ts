@@ -46,7 +46,7 @@ export const MANDATS: Mandat[] = [
   },
   {
     id: 235, slug: 'studio-sallaz-lausanne', titre: 'Studio 1 pièce', lieu: 'Lausanne',
-    prix: "375'000", pieces: '1', surface: '32 m²', terrain: '-', categorie: 'en_vente',
+    prix: "375'000", pieces: '1', surface: '32 m²', terrain: '-', categorie: 'reserve',
     img: '/photos/studio-sallaz-lausanne/01.jpg',
     photos: [
       '/photos/studio-sallaz-lausanne/01.jpg','/photos/studio-sallaz-lausanne/02.jpg','/photos/studio-sallaz-lausanne/03.jpg','/photos/studio-sallaz-lausanne/04.jpg','/photos/studio-sallaz-lausanne/05.jpg'
@@ -91,7 +91,7 @@ export const MANDATS: Mandat[] = [
   },
   {
     id: 230, slug: 'villa-cuarny', titre: 'Villa contemporaine', lieu: 'Cuarny',
-    prix: "1'490'000", pieces: '4.5', surface: '140 m²', terrain: '-', categorie: 'en_vente',
+    prix: "1'490'000", pieces: '4.5', surface: '146 m²', terrain: '-', categorie: 'vendu',
     img: '/photos/villa-cuarny/01.jpg',
     photos: [
       '/photos/villa-cuarny/01.jpg','/photos/villa-cuarny/02.jpg','/photos/villa-cuarny/03.jpg','/photos/villa-cuarny/04.jpg','/photos/villa-cuarny/05.jpg','/photos/villa-cuarny/06.jpg','/photos/villa-cuarny/07.jpg','/photos/villa-cuarny/08.jpg','/photos/villa-cuarny/09.jpg','/photos/villa-cuarny/10.jpg','/photos/villa-cuarny/11.jpg','/photos/villa-cuarny/12.jpg','/photos/villa-cuarny/13.jpg','/photos/villa-cuarny/14.jpg'
@@ -100,7 +100,7 @@ export const MANDATS: Mandat[] = [
   },
   {
     id: 229, slug: 'attique-prilly', titre: 'Attique 3.5 pièces', lieu: 'Prilly',
-    prix: "1'350'000", pieces: '3.5', surface: '92 m²', terrain: '-', categorie: 'en_vente',
+    prix: "1'350'000", pieces: '3.5', surface: '92 m²', terrain: '-', categorie: 'reserve',
     img: '/photos/prilly-attique/01-terrasse-couchant.jpg',
     video: '/videos/attique-prilly.mp4',
     videoPoster: '/videos/attique-prilly-poster.jpg',
@@ -184,7 +184,7 @@ export const MANDATS: Mandat[] = [
   },
   {
     id: 26, slug: 'appartement-lausanne-maupas', titre: 'Appartement PPE', lieu: 'Lausanne',
-    prix: "750'000", pieces: '3.5', surface: '80 m²', terrain: '-', categorie: 'reserve',
+    prix: "750'000", pieces: '3.5', surface: '80 m²', terrain: '-', categorie: 'vendu',
     img: '/photos/lausanne-maupas/drone.jpg',
     photos: ['/photos/lausanne-maupas/drone.jpg','/photos/lausanne-maupas/parc.jpg','/photos/lausanne-maupas/sejour.jpg','/photos/lausanne-maupas/chambre.jpg','/photos/lausanne-maupas/volumes.jpg','/photos/lausanne-maupas/cuisine.jpg','/photos/lausanne-maupas/sdb.jpg'],
     description: "Face au parc de Valency, cet appartement de 3.5 pièces au rez-de-chaussée inférieur d'un immeuble de 1905 offre des volumes d'époque, un parquet chevrons remarquable et une luminosité rare. Livré en état brut, il attend son projet. Cinq places de parc en pleine propriété et un cabanon cadastré de 13 m² complètent un ensemble peu courant à Lausanne. Immeuble récemment rénové : toiture et façade 2016, chaudière neuve 2025."
@@ -250,16 +250,6 @@ export const MANDATS: Mandat[] = [
     img: '/photos/granges/drone_aerial.jpg',
     photos: ['/photos/granges/drone_aerial.jpg','/photos/granges/drone_rear.jpg','/photos/granges/terrasse.jpg','/photos/granges/salon.jpg','/photos/granges/cuisine.jpg','/photos/granges/mezzanine.jpg','/photos/granges/chambre.jpg','/photos/granges/sdd.jpg','/photos/granges/carnotzet.jpg','/photos/granges/drone_panorama.jpg'],
     description: "A Granges (Veveyse), cette villa individuelle de 2007 offre un panorama exceptionnel sur les Préalpes fribourgeoises. Séjour avec cheminée, cuisine ouverte sur terrasse de plus de 100 m², suite parentale avec dressing et sauna. Carnotzet au sous-sol, jacuzzi, PAC géothermique. Parcelle de 955 m²."
-  },
-  {
-    id: 8, slug: 'maison-gland-buis', titre: 'Maison jumelée', lieu: 'Gland',
-    prix: "2'750'000", pieces: '6.5', surface: '230 m²', terrain: '-', categorie: 'en_vente',
-    img: '/photos/gland-buis/DJI_20260115164414_0005_D.jpg',
-    video: '/videos/maison-gland-buis.mp4',
-    videoPoster: '/videos/maison-gland-buis-poster.jpg',
-    videoDate: '2026-07-26',
-    photos: ['/photos/gland-buis/DJI_20260115164414_0005_D.jpg','/photos/gland-buis/IMG_6123.jpg','/photos/gland-buis/IMG_6129.jpg','/photos/gland-buis/IMG_6134.jpg','/photos/gland-buis/IMG_6137.jpg','/photos/gland-buis/IMG_6140.jpg','/photos/gland-buis/IMG_6141.jpg','/photos/gland-buis/IMG_6143.jpg','/photos/gland-buis/IMG_6147.jpg','/photos/gland-buis/IMG_6148.jpg','/photos/gland-buis/IMG_6150.jpg','/photos/gland-buis/IMG_6151.jpg','/photos/gland-buis/IMG_6152.jpg','/photos/gland-buis/IMG_6153.jpg','/photos/gland-buis/IMG_6154.jpg','/photos/gland-buis/IMG_6155.jpg'],
-    description: "Maison jumelée d'exception à Gland. Architecture contemporaine, volumes généreux et finitions soignées. Terrasse, jardin privatif et vue dégagée."
   },
   {
     id: 4, slug: 'immeuble-lausanne-levant', titre: 'Immeuble locatif', lieu: 'Lausanne',
