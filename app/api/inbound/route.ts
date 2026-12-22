@@ -16,7 +16,7 @@ import Anthropic from '@anthropic-ai/sdk'
 import { Resend } from 'resend'
 import { createClient } from '@supabase/supabase-js'
 import { SUPABASE_URL } from '@/lib/supabase/config'
-import { analyserTexte, appliquerPlan, cloturerTaches, type BienContexte } from '@/lib/inbox/classer-core'
+import { analyserTexte, appliquerPlan, chargerContexte, cloturerTaches } from '@/lib/inbox/classer-core'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -105,7 +105,7 @@ export async function POST(req: Request) {
   }
   if (!courtierId) return NextResponse.json({ error: 'Aucun courtier enregistré.' }, { status: 500 })
 
-  const { data: biens } = await supa.from('biens').select('id, type, commune, adresse').order('created_at', { ascending: false })
+  const biens = await chargerContexte(supa)
   const aujourdhui = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Zurich' })
 
   // 5. Classer + écrire.
@@ -113,7 +113,7 @@ export async function POST(req: Request) {
   let bienId: string | null = null
   const anthropic = new Anthropic()
   try {
-    const plan = await analyserTexte(anthropic, { texte: contenu, biens: (biens as BienContexte[]) ?? [], aujourdhui })
+    const plan = await analyserTexte(anthropic, { texte: contenu, biens, aujourdhui })
     const res = await appliquerPlan(supa, plan, { courtierId, automatique: true })
     actions = res.actions
     bienId = res.bienId

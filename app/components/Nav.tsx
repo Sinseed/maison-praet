@@ -40,8 +40,10 @@ export default function Nav() {
             Immobilier SA, sous laquelle chaque mandat est signé, apparaît en
             signature secondaire (plus petit, atténué, séparé d'un filet). */}
         <div className="flex items-center gap-3 sm:gap-5 min-w-0">
+          {/* Grand logo sur l'accueil seulement : ailleurs, un menu plus haut que
+              la marge des pages (pt-32) recouvrirait leur premier texte. */}
           <Link href="/" className="flex items-center shrink-0">
-            <img src="/logo-maison-praet.png" alt="Maison Praet" style={{width: 'clamp(90px, 12vw, 160px)', height: 'auto'}} />
+            <img src="/logo-maison-praet.png" alt="Maison Praet" style={{width: isHome ? 'clamp(90px, 12vw, 160px)' : '92px', height: 'auto'}} />
           </Link>
           {/* La signature Golay n'apparaît que lorsque la barre a son fond
               sombre. Sur la photo d'accueil, la barre est transparente : le

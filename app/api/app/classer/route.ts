@@ -12,7 +12,7 @@
 import { NextResponse } from 'next/server'
 import Anthropic from '@anthropic-ai/sdk'
 import { createClient } from '@/lib/supabase/server'
-import { analyserTexte, appliquerPlan, type BienContexte, type Plan } from '@/lib/inbox/classer-core'
+import { analyserTexte, appliquerPlan, chargerContexte, type Plan } from '@/lib/inbox/classer-core'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -44,12 +44,12 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Classement IA non configuré (clé ANTHROPIC_API_KEY manquante côté serveur)." }, { status: 503 })
   }
 
-  const { data: biens } = await supabase.from('biens').select('id, type, commune, adresse').order('created_at', { ascending: false })
+  const biens = await chargerContexte(supabase)
   const aujourdhui = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Zurich' })
 
   try {
-    const plan = await analyserTexte(new Anthropic(), { texte, biens: (biens as BienContexte[]) ?? [], aujourdhui })
-    return NextResponse.json({ ok: true, plan, biens: biens ?? [] })
+    const plan = await analyserTexte(new Anthropic(), { texte, biens, aujourdhui })
+    return NextResponse.json({ ok: true, plan, biens })
   } catch {
     return NextResponse.json({ error: 'Analyse impossible. Réessayez.' }, { status: 502 })
   }

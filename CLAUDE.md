@@ -33,6 +33,10 @@ estimer, conformité). Toute nouvelle page s'ajoute à ce menu.
   à garder ou à écarter depuis l'accueil, jamais comptée « à faire ». Ne pas
   lui remettre la date du jour par défaut : c'est ce qui avait accumulé plus de
   cent tâches mortes.
+- **Classement des mails** : `chargerContexte` donne au modèle les personnes liées
+  à chaque dossier. En automatique, un bien sans adresse ne crée pas de dossier
+  s'il en existe déjà un ouvert dans la commune (source des anciens doublons).
+  Les fusions faites en base sont tracées dans `biens.diagnostic.fusions`.
 - **`/api/estimation`** (site public) crée une tâche ET envoie un e-mail. Resend
   ne lève pas d'exception : toujours tester `error`.
 

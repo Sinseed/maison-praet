@@ -63,6 +63,8 @@ export interface BienContexte {
   type: string
   commune: string
   adresse: string | null
+  /** Ce qui permet de reconnaître le dossier dans un mail : libellé, personnes liées. */
+  reperes?: string
 }
 
 export const PLAN_KEYS = [
@@ -131,13 +133,37 @@ const montant = (v: string) => {
   return Number.isFinite(n) && n > 0 ? n : null
 }
 
+/** Dossiers existants avec leurs repères (libellé, personnes liées), pour le classement. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export async function chargerContexte(supabase: any): Promise<BienContexte[]> {
+  const [b, l] = await Promise.all([
+    supabase.from('biens').select('id, type, commune, adresse, reference, statut, diagnostic').order('created_at', { ascending: false }),
+    supabase.from('contacts_biens').select('bien_id, role, contacts(prenom, nom, societe)'),
+  ])
+  type Lien = { bien_id: string; role: string | null; contacts: { prenom: string | null; nom: string | null; societe: string | null } | null }
+  const personnes = new Map<string, Set<string>>()
+  for (const x of (l.data as Lien[] | null) ?? []) {
+    const nom = [x.contacts?.prenom, x.contacts?.nom].filter(Boolean).join(' ') || x.contacts?.societe
+    if (!nom) continue
+    const e = personnes.get(x.bien_id) ?? new Set<string>()
+    if (e.size < 15) e.add(x.role && x.role !== 'autre' ? `${nom} (${x.role})` : nom)
+    personnes.set(x.bien_id, e)
+  }
+  type Ligne = BienContexte & { reference: string | null; statut: string; diagnostic: { suivi?: { titre?: string; proprietaire?: string } } | null }
+  return ((b.data as Ligne[] | null) ?? []).map((x) => ({
+    id: x.id, type: x.type, commune: x.commune, adresse: x.adresse,
+    reperes: [x.diagnostic?.suivi?.titre || x.reference, x.diagnostic?.suivi?.proprietaire, `statut ${x.statut}`, personnes.has(x.id) ? `personnes : ${Array.from(personnes.get(x.id)!).join(', ')}` : '']
+      .filter(Boolean).join(' | '),
+  }))
+}
+
 /** Claude lit le texte + la liste des dossiers et propose un classement. */
 export async function analyserTexte(
   client: Anthropic,
   opts: { texte: string; biens: BienContexte[]; aujourdhui: string },
 ): Promise<Plan> {
   const listeBiens = opts.biens
-    .map((b) => `- id=${b.id} | ${TYPE_BIEN_LABELS[b.type as keyof typeof TYPE_BIEN_LABELS] ?? b.type} à ${b.commune}${b.adresse ? ` (${b.adresse})` : ''}`)
+    .map((b) => `- id=${b.id} | ${TYPE_BIEN_LABELS[b.type as keyof typeof TYPE_BIEN_LABELS] ?? b.type} à ${b.commune}${b.adresse ? ` (${b.adresse})` : ''}${b.reperes ? ` | ${b.reperes}` : ''}`)
     .join('\n') || '(aucun dossier existant)'
 
   const message = await client.messages.create({
@@ -146,7 +172,10 @@ export async function analyserTexte(
     system:
       "Tu es l'assistant de classement d'un courtier immobilier vaudois. On te donne un élément brut " +
       "(mail transféré, note, appel) et la liste des dossiers (biens) existants. Détermine à quel dossier " +
-      "il se rattache (renvoie son id exact dans `bien_id`) ou s'il faut en créer un nouveau. Si l'élément " +
+      "il se rattache (renvoie son id exact dans `bien_id`) ou s'il faut en créer un nouveau. Sers-toi de la " +
+      "commune, de l'adresse, du libellé et surtout des PERSONNES liées à chaque dossier : un mail qui cite un " +
+      "vendeur, un acquéreur ou un notaire déjà lié concerne presque toujours ce dossier. La commune d'un notaire, " +
+      "d'une banque ou d'une régie n'est PAS celle du bien. En cas d'hésitation, préfère le dossier existant. Si l'élément " +
       "concerne une transaction, une visite, un mandat ou une acquisition portant sur un bien précis qui ne " +
       "correspond à aucun dossier existant, propose la création d'un nouveau dossier (remplis nouveau_bien_type " +
       "et nouveau_bien_commune, la commune étant celle du bien concerné). Extrais, s'il " +
@@ -220,7 +249,21 @@ export async function appliquerPlan(
   const actions: string[] = []
   let bienId = plan.bien_id || null
 
-  if (!bienId && plan.nouveau_bien_commune && plan.nouveau_bien_type) {
+  // Classement automatique : sans adresse, un dossier déjà ouvert dans la même
+  // commune est presque toujours le bon. On s'y rattache s'il est seul, sinon on
+  // laisse l'élément non rattaché, plutôt que de créer un doublon anonyme.
+  let creer = Boolean(plan.nouveau_bien_commune && plan.nouveau_bien_type)
+  if (!bienId && creer && opts.automatique && !plan.nouveau_bien_adresse) {
+    let q = supabase.from('biens').select('id').ilike('commune', `${plan.nouveau_bien_commune.trim()}%`).not('statut', 'in', '(vendu,perdu)')
+    if (opts.courtierId) q = q.eq('courtier_id', opts.courtierId)
+    const { data } = await q.limit(2)
+    const memes = (data as { id: string }[] | null) ?? []
+    if (memes.length === 1) bienId = memes[0].id
+    if (memes.length > 0) creer = false
+    if (memes.length > 1) actions.push(`Non rattaché : plusieurs dossiers à ${plan.nouveau_bien_commune}, à préciser`)
+  }
+
+  if (!bienId && creer) {
     const { data: bien, error } = await supabase
       .from('biens')
       .insert({ ...proprio, type: plan.nouveau_bien_type, commune: plan.nouveau_bien_commune, adresse: plan.nouveau_bien_adresse || null, statut: 'prospection' })
