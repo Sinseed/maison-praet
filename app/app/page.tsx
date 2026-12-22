@@ -178,14 +178,17 @@ export default function EspaceApp() {
   return (
     <div className="min-h-screen bg-brand-dark">
       <header className="border-b border-brand-border bg-brand-dark/95 backdrop-blur-md sticky top-0 z-40">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="font-display text-lg sm:text-xl text-white truncate">
               Mon <span className="text-brand-gold">tableau de bord</span>
             </p>
             <p className="font-body text-[10px] tracking-widest uppercase text-brand-muted truncate">{email}</p>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <Link href="/app/mandats" className="inline-flex items-center gap-2 bg-brand-gold text-brand-dark px-3 py-2 font-body text-xs font-medium tracking-wider uppercase hover:bg-brand-goldLight transition-colors">
+              <PhoneCall size={14} /> Mandats
+            </Link>
             <Link href="/app/inbox" className="inline-flex items-center gap-2 border border-brand-gold/40 text-brand-goldLight px-3 py-2 font-body text-xs tracking-wider uppercase hover:bg-brand-gold/10 transition-colors">
               <Inbox size={14} /> Réception
             </Link>
