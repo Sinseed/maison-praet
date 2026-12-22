@@ -156,6 +156,23 @@ export function FicheMandat({ id, titre, suivi, ouvertParDefaut = false, editerP
             ) : null)}
           </div>
 
+          {Array.isArray(suivi.reponses) && suivi.reponses.length > 0 && (
+            <div>
+              <p className="font-body text-xs text-brand-gold mb-1.5">S&apos;il me dit…</p>
+              <div className="border border-brand-border divide-y divide-brand-border">
+                {suivi.reponses.map((r) => (
+                  <details key={r.objection} className="group">
+                    <summary className="flex items-start gap-2 px-3 py-3 cursor-pointer list-none [&::-webkit-details-marker]:hidden font-body text-base text-white">
+                      <span className="flex-1">{r.objection}</span>
+                      <ChevronDown size={16} className="mt-1 text-brand-muted shrink-0 transition-transform group-open:rotate-180" />
+                    </summary>
+                    <p className="px-3 pb-3 font-body text-base text-brand-text leading-relaxed whitespace-pre-line">{r.reponse}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          )}
+
           {alertes.length > 0 && (
             <div>
               <p className="font-body text-xs text-brand-muted mb-1">Ce qui cloche</p>

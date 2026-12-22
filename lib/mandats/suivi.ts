@@ -6,6 +6,12 @@
 
 export type PhaseMandat = 'a_lancer' | 'en_vente' | 'offre' | 'en_pause' | 'acte'
 
+/** Réponse préparée à une objection du propriétaire, à lire pendant l'appel. */
+export interface ReponsePrete {
+  objection: string
+  reponse: string
+}
+
 export interface SuiviMandat {
   actif?: boolean
   phase?: PhaseMandat
@@ -26,6 +32,7 @@ export interface SuiviMandat {
   proposition?: string | null
   prochaine_etape?: string | null
   attention?: string | null
+  reponses?: ReponsePrete[] | null
 }
 
 export const PHASE_LABELS: Record<PhaseMandat, string> = {
