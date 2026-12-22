@@ -3,7 +3,7 @@
 Contexte technique du projet pour Claude Code : décisions prises, pièges
 connus, conventions maison. Uniquement ce qui ne se déduit pas du code.
 
-**Dernière mise à jour : 2026-07-29.** Si une info contredit le code, le code
+**Dernière mise à jour : 2026-12-22.** Si une info contredit le code, le code
 fait foi → corriger ce fichier dans la foulée.
 
 > Dépôt **public** : aucune donnée personnelle, aucun secret, aucune
@@ -19,6 +19,22 @@ Un projet Next.js qui héberge **deux produits distincts** :
 |---|---|---|---|
 | Site vitrine | `/`, `/estimation`, `/journal`, `/biens/[slug]`, `/courtier/[commune]`, `/track-record`, `/methode` | Public | Vitrine + acquisition de mandats (SEO par commune) |
 | CRM | `/app/**` | Privé (Supabase Auth) | Outil de travail quotidien du courtier |
+
+### Organisation de l'espace privé `/app`
+
+Un menu unique (`app/app/NavPrivee.tsx`) : **Aujourd'hui** (`/app`), **Mandats**,
+**Acquéreurs**, **Contacts**, puis les outils (dossiers, classer un mail,
+estimer, conformité). Toute nouvelle page s'ajoute à ce menu.
+
+- **Fiche mandat** : stockée dans `biens.diagnostic.suivi` (jsonb, sans
+  migration), types et seuils d'alerte dans `lib/mandats/suivi.ts`. L'accueil,
+  la page Mandats et l'e-mail du matin utilisent ce même diagnostic.
+- **Tâche sans échéance = suggestion** tirée d'un mail classé automatiquement :
+  à garder ou à écarter depuis l'accueil, jamais comptée « à faire ». Ne pas
+  lui remettre la date du jour par défaut : c'est ce qui avait accumulé plus de
+  cent tâches mortes.
+- **`/api/estimation`** (site public) crée une tâche ET envoie un e-mail. Resend
+  ne lève pas d'exception : toujours tester `error`.
 
 ### ⚠️ Piège n°1 : il existe DEUX espaces CRM
 

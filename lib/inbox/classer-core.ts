@@ -176,7 +176,10 @@ export async function analyserTexte(
       `Nous sommes le ${opts.aujourdhui}. IMPORTANT : si le texte mentionne une date limite ou une échéance ` +
       "(« pour le 2 août », « d'ici vendredi », « avant la fin du mois »…), déduis la date correspondante et " +
       "mets-la dans tache_echeance au format AAAA-MM-JJ (année à venir si le mois est déjà passé). Crée alors " +
-      "une tâche claire décrivant l'action attendue. Sans date explicite, laisse tache_echeance vide.\n\n" +
+      "une tâche claire décrivant l'action attendue. Sans date explicite, laisse tache_echeance vide.\n" +
+      "TÂCHE : remplis `tache` UNIQUEMENT si le courtier lui-même doit encore faire quelque chose. Si le mail " +
+      "montre que c'est déjà fait, si l'action revient à quelqu'un d'autre, ou s'il s'agit seulement d'attendre " +
+      "une réponse sans date, laisse `tache` vide. Formule-la en moins de 12 mots, verbe à l'infinitif.\n\n" +
       "PERSONNES : repère TOUTES les personnes citées avec un minimum d'information (vendeurs, acquéreurs, " +
       "notaires, artisans, banquiers…) et liste-les dans `contacts` — une entrée par personne. Inclus " +
       "explicitement les CO-PROPRIÉTAIRES et CO-VENDEURS, ainsi que toute personne dont on te communique le " +
@@ -211,7 +214,7 @@ export async function appliquerPlan(
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   supabase: any,
   plan: Plan,
-  opts: { courtierId?: string } = {},
+  opts: { courtierId?: string; automatique?: boolean } = {},
 ): Promise<{ actions: string[]; bienId: string | null }> {
   const proprio = opts.courtierId ? { courtier_id: opts.courtierId } : {}
   const actions: string[] = []
@@ -244,9 +247,18 @@ export async function appliquerPlan(
 
   if (plan.tache) {
     const dateOk = /^\d{4}-\d{2}-\d{2}$/.test(plan.tache_echeance || '')
-    const echeance = dateOk ? new Date(`${plan.tache_echeance}T08:00:00`).toISOString() : new Date().toISOString()
-    // Anti-doublon : même titre, encore ouverte, sur le même dossier.
-    let q = supabase.from('taches').select('id').eq('titre', plan.tache).in('statut', ['a_faire', 'en_cours'])
+    // Classement automatique d'un mail sans date : simple suggestion (échéance
+    // vide), que le courtier retient ou écarte. Sinon tout s'empile « pour aujourd'hui ».
+    const echeance = dateOk ? new Date(`${plan.tache_echeance}T08:00:00`).toISOString() : opts.automatique ? null : new Date().toISOString()
+    // Anti-doublon : même titre, encore ouverte, sur le même dossier. En
+    // automatique, un dossier qui a déjà une tâche ouverte pour le même jour (ou
+    // une suggestion en attente, si pas de date) n'en reçoit pas une seconde.
+    let q = supabase.from('taches').select('id').in('statut', ['a_faire', 'en_cours'])
+    if (opts.automatique && bienId) {
+      q = dateOk
+        ? q.gte('echeance', `${plan.tache_echeance}T00:00:00Z`).lte('echeance', `${plan.tache_echeance}T23:59:59Z`)
+        : q.is('echeance', null)
+    } else q = q.eq('titre', plan.tache)
     q = bienId ? q.eq('bien_id', bienId) : q.is('bien_id', null)
     if (opts.courtierId) q = q.eq('courtier_id', opts.courtierId)
     const { data: dup } = await q.limit(1)

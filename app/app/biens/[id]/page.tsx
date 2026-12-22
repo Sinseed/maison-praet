@@ -413,6 +413,9 @@ export default function DossierBien() {
             </div>
           </div>
           <div className="flex items-center gap-2 shrink-0">
+            {(bien as BienRow & { diagnostic?: { suivi?: { actif?: boolean } } | null }).diagnostic?.suivi?.actif && (
+              <Link href={`/app/mandats?id=${id}`} className="hidden sm:inline-flex bg-brand-gold text-brand-dark px-3 py-2 font-body text-xs font-medium">Fiche mandat</Link>
+            )}
             <select
               value={bien.statut}
               onChange={(e) => changerStatutBien(e.target.value)}
@@ -511,7 +514,7 @@ export default function DossierBien() {
                     onChange={(e) => { if (e.target.value) rattacherVendeur(e.target.value) }}
                     className="w-full bg-brand-dark border border-brand-border px-3 py-2 font-body text-sm text-white focus:outline-none focus:border-brand-gold/50"
                   >
-                    <option value="">— nouveau contact ci-dessous —</option>
+                    <option value="">Nouveau contact ci-dessous</option>
                     {contacts.map((c) => (
                       <option key={c.id} value={c.id}>
                         {[c.societe, c.prenom, c.nom].filter(Boolean).join(' ') || 'Contact sans nom'}
@@ -596,7 +599,10 @@ export default function DossierBien() {
               {taches.map((t) => (
                 <li key={t.id} className="flex items-start gap-3 bg-brand-dark border border-brand-border p-3">
                   <button onClick={() => terminerTache(t.id)} className="mt-0.5 text-brand-muted hover:text-emerald-400 transition-colors" title="Fait"><Check size={16} /></button>
-                  <span className="font-body text-sm text-brand-text flex-1">{t.titre}</span>
+                  <span className="flex-1 min-w-0">
+                    <span className="block font-body text-sm text-white">{t.titre}</span>
+                    {t.description && <span className="block font-body text-sm text-brand-muted">{t.description}</span>}
+                  </span>
                   {t.echeance && <span className="font-body text-xs text-brand-muted shrink-0">{formatDate(t.echeance)}</span>}
                 </li>
               ))}
@@ -626,7 +632,7 @@ export default function DossierBien() {
         {/* Offres reçues */}
         <section className="border border-brand-border bg-brand-card p-5 lg:col-span-2">
           <h2 className="flex items-center gap-2 font-display text-xl text-white mb-1"><Coins size={18} className="text-brand-gold" /> Offres reçues</h2>
-          <p className="font-body text-xs text-brand-muted mb-4">Chaque proposition chiffrée, son statut et l&apos;acquéreur — reprise automatiquement des mails classés.</p>
+          <p className="font-body text-xs text-brand-muted mb-4">Chaque proposition chiffrée, son statut et l&apos;acquéreur, reprise automatiquement des mails classés.</p>
           {offres.length === 0 ? (
             <p className="font-body text-sm text-brand-muted italic">Aucune offre enregistrée sur ce dossier.</p>
           ) : (
@@ -686,7 +692,7 @@ export default function DossierBien() {
               onChange={(e) => setNouvelleOffre({ ...nouvelleOffre, acquereur_id: e.target.value })}
               className="bg-brand-dark border border-brand-border px-3 py-2 font-body text-sm text-white focus:outline-none focus:border-brand-gold/50"
             >
-              <option value="">— acquéreur (optionnel) —</option>
+              <option value="">Acquéreur (optionnel)</option>
               {acquereurs.map((a) => <option key={a.id} value={a.id}>{nomAcq(a)}</option>)}
             </select>
             <button type="submit" className="border border-brand-border px-3 text-brand-muted hover:text-white transition-colors" title="Ajouter l’offre"><Plus size={16} /></button>
@@ -761,7 +767,7 @@ export default function DossierBien() {
           >
             <Upload size={18} className="text-brand-gold" />
             <span className="font-body text-sm text-white">{envoi ? 'Envoi en cours…' : 'Glisse un fichier ici, ou clique pour choisir'}</span>
-            <span className="font-body text-[11px] text-brand-muted">PDF, photos… — depuis ton ordinateur ou ton téléphone. Plusieurs fichiers possibles.</span>
+            <span className="font-body text-[11px] text-brand-muted">PDF, photos… depuis ton ordinateur ou ton téléphone. Plusieurs fichiers possibles.</span>
             <input
               type="file"
               multiple

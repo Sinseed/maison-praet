@@ -194,20 +194,20 @@ export default function InboxPage() {
       <header className="border-b border-brand-border bg-brand-dark/95 backdrop-blur-md sticky top-0 z-40">
         <div className="max-w-[900px] mx-auto px-4 sm:px-6 py-4 flex items-center gap-3">
           <Link href="/app" className="text-brand-muted hover:text-brand-gold transition-colors shrink-0"><ArrowLeft size={18} /></Link>
-          <p className="font-display text-lg sm:text-xl text-white">Boîte de <span className="text-brand-gold">réception</span></p>
+          <p className="font-display text-lg sm:text-xl text-white">Classer un <span className="text-brand-gold">mail</span></p>
         </div>
       </header>
 
       <div className="max-w-[900px] mx-auto px-4 sm:px-6 py-6 space-y-5">
         <p className="font-body text-sm text-brand-muted">
-          Colle un mail, une note ou un compte-rendu d&apos;appel. L&apos;app propose un classement — que tu peux corriger avant de valider.
+          Colle un mail, une note ou un compte-rendu d&apos;appel. L&apos;app propose un classement, que tu peux corriger avant de valider.
         </p>
 
         <textarea
           value={texte}
           onChange={(e) => setTexte(e.target.value)}
           rows={7}
-          placeholder="Ex. : Mail du notaire Me Dénériaz — le projet d'acte pour l'attique de Prilly (Nagy) sera prêt vendredi. Merci de relire avant."
+          placeholder="Ex. : Mail du notaire : le projet d'acte pour l'attique sera prêt vendredi. Merci de relire avant."
           className="w-full bg-brand-card border border-brand-border px-4 py-3 font-body text-sm text-white focus:outline-none focus:border-brand-gold/50"
         />
 
@@ -276,7 +276,7 @@ export default function InboxPage() {
                   <optgroup label="Dossiers existants">
                     {biens.map((b) => (
                       <option key={b.id} value={b.id}>
-                        {TYPE_BIEN_LABELS[b.type as TypeBien] ?? b.type} à {b.commune}{b.adresse ? ` — ${b.adresse}` : ''}
+                        {TYPE_BIEN_LABELS[b.type as TypeBien] ?? b.type} à {b.commune}{b.adresse ? `, ${b.adresse}` : ''}
                       </option>
                     ))}
                   </optgroup>
@@ -336,7 +336,7 @@ export default function InboxPage() {
               <div className="flex flex-col sm:flex-row gap-2">
                 <input value={plan.document_nom} onChange={(e) => maj({ document_nom: e.target.value })} placeholder="(aucun document)" className={champ} />
                 <select value={plan.document_statut} onChange={(e) => maj({ document_statut: e.target.value })} className={`${champ} sm:w-44 shrink-0`}>
-                  <option value="">— statut —</option>
+                  <option value="">Statut</option>
                   <option value="demande">à demander</option>
                   <option value="recu">reçu</option>
                 </select>
@@ -396,7 +396,7 @@ export default function InboxPage() {
               </div>
               <p className="font-body text-[11px] text-brand-muted/70 mt-1.5">
                 Renseigné, le prospect entre au fichier acquéreurs et sera proposé automatiquement sur les dossiers correspondants.
-                Le rapprochement se fait sur des <strong>noms de communes exacts</strong> — pas de région ni d&apos;« environs ».
+                Le rapprochement se fait sur des <strong>noms de communes exacts</strong>, pas de région ni d&apos;« environs ».
               </p>
             </div>
 

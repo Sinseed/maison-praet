@@ -20,6 +20,7 @@ export default function EstimationPage() {
   const [sending, setSending] = useState(false)
   const [error, setError] = useState(false)
   const [form, setForm] = useState({ nom: '', contact: '', type: '', localisation: '', surface: '', pieces: '', message: '' })
+  const [site, setSite] = useState('') // champ piège contre les robots
   const set = (k: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setForm(f => ({ ...f, [k]: e.target.value }))
 
   const canNext = step === 0 ? !!form.type : step === 1 ? !!form.localisation : (!!form.nom && !!form.contact)
@@ -31,7 +32,7 @@ export default function EstimationPage() {
     setSending(true)
     setError(false)
     try {
-      const res = await fetch('/api/estimation', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) })
+      const res = await fetch('/api/estimation', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...form, site, campagne: new URLSearchParams(window.location.search).get('utm_campaign') ?? '' }) })
       if (res.ok) setSent(true)
       else setError(true)
     } catch { setError(true) }
@@ -149,6 +150,7 @@ export default function EstimationPage() {
 
               {step === 2 && (
                 <div className="space-y-10">
+                  <input type="text" name="site" value={site} onChange={(e) => setSite(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
                   <div>
                     <label className="font-body text-xs tracking-widest uppercase text-brand-muted block mb-3">Nom</label>
                     <input

@@ -10,6 +10,12 @@ const POINT = { rouge: 'bg-red-500', orange: 'bg-amber-400', vert: 'bg-emerald-5
 const ETAT = { rouge: 'À traiter', orange: 'À surveiller', vert: 'Suit son cours' } as const
 const champ = 'w-full bg-brand-dark border border-brand-border px-3 py-2 font-body text-base sm:text-sm text-white focus:outline-none focus:border-brand-gold/50 [color-scheme:dark]'
 
+const IDENTITE: Array<[keyof SuiviMandat, string]> = [
+  ['titre', 'Bien'],
+  ['proprietaire', 'Propriétaire'],
+  ['telephone', 'Téléphone'],
+  ['attention', 'À ne pas oublier'],
+]
 const TEXTES: Array<[keyof SuiviMandat, string]> = [
   ['situation', 'Où on en est'],
   ['lecture', 'Ce que ça veut dire'],
@@ -25,6 +31,15 @@ const NOMBRES: Array<[keyof SuiviMandat, string]> = [
   ['position', 'Position portail'],
 ]
 
+function versFormulaire(s: SuiviMandat, titre: string) {
+  const v: Record<string, string> = {}
+  for (const [k] of [...IDENTITE, ...TEXTES, ...NOMBRES]) v[k] = s[k] == null ? '' : String(s[k])
+  v.titre = s.titre || titre
+  v.en_ligne_depuis = s.en_ligne_depuis ?? ''
+  v.phase = s.phase ?? 'en_vente'
+  return v
+}
+
 function Chiffre({ label, valeur }: { label: string; valeur: number | string | null | undefined }) {
   const vide = valeur == null
   return (
@@ -35,16 +50,17 @@ function Chiffre({ label, valeur }: { label: string; valeur: number | string | n
   )
 }
 
-export function FicheMandat({ id, titre, suivi, ouvertParDefaut = false, onEnregistrer }: {
+export function FicheMandat({ id, titre, suivi, ouvertParDefaut = false, editerParDefaut = false, onEnregistrer }: {
   id: string
   titre: string
   suivi: SuiviMandat
   ouvertParDefaut?: boolean
+  editerParDefaut?: boolean
   onEnregistrer: (id: string, s: SuiviMandat) => Promise<string | null>
 }) {
   const [ouvert, setOuvert] = useState(ouvertParDefaut)
-  const [edition, setEdition] = useState(false)
-  const [f, setF] = useState<Record<string, string>>({})
+  const [edition, setEdition] = useState(editerParDefaut)
+  const [f, setF] = useState<Record<string, string>>(() => versFormulaire(suivi, titre))
   const [erreur, setErreur] = useState<string | null>(null)
   const [envoi, setEnvoi] = useState(false)
 
@@ -53,11 +69,7 @@ export function FicheMandat({ id, titre, suivi, ouvertParDefaut = false, onEnreg
   const enActe = suivi.phase === 'acte'
 
   const ouvrirEdition = () => {
-    const v: Record<string, string> = {}
-    for (const [k] of [...TEXTES, ...NOMBRES]) v[k] = suivi[k] == null ? '' : String(suivi[k])
-    v.en_ligne_depuis = suivi.en_ligne_depuis ?? ''
-    v.phase = suivi.phase ?? 'en_vente'
-    setF(v)
+    setF(versFormulaire(suivi, titre))
     setErreur(null)
     setEdition(true)
   }
@@ -77,7 +89,7 @@ export function FicheMandat({ id, titre, suivi, ouvertParDefaut = false, onEnreg
       if (k !== 'prix' && k !== 'visites' && n !== (suivi[k] ?? null)) chiffresModifies = true
       cible[k] = n
     }
-    for (const [k] of TEXTES) cible[k] = (f[k] ?? '').trim() || null
+    for (const [k] of [...IDENTITE, ...TEXTES]) cible[k] = (f[k] ?? '').trim() || null
     if (chiffresModifies) {
       const d = new Date()
       s.chiffres_le = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
@@ -87,6 +99,11 @@ export function FicheMandat({ id, titre, suivi, ouvertParDefaut = false, onEnreg
     setEnvoi(false)
     if (err) setErreur(err)
     else setEdition(false)
+  }
+
+  const retirer = async () => {
+    if (!window.confirm('Retirer ce mandat de la liste ? Le dossier complet est conservé.')) return
+    setErreur(await onEnregistrer(id, { ...suivi, actif: false }))
   }
 
   return (
@@ -184,6 +201,14 @@ export function FicheMandat({ id, titre, suivi, ouvertParDefaut = false, onEnreg
               </label>
             ))}
           </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {IDENTITE.map(([k, l]) => (
+              <label key={k} className="block">
+                <span className="block font-body text-xs text-brand-muted mb-1">{l}</span>
+                <input value={f[k] ?? ''} onChange={(e) => setF({ ...f, [k]: e.target.value })} className={champ} />
+              </label>
+            ))}
+          </div>
           {TEXTES.map(([k, l]) => (
             <label key={k} className="block">
               <span className="block font-body text-xs text-brand-muted mb-1">{l}</span>
@@ -191,9 +216,10 @@ export function FicheMandat({ id, titre, suivi, ouvertParDefaut = false, onEnreg
             </label>
           ))}
           {erreur && <p className="font-body text-sm text-red-400">{erreur}</p>}
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <button type="submit" disabled={envoi} className="bg-brand-gold text-brand-dark px-5 py-2.5 font-body text-sm font-medium disabled:opacity-60">{envoi ? 'Enregistrement…' : 'Enregistrer'}</button>
             <button type="button" onClick={() => setEdition(false)} className="border border-brand-border text-brand-text px-5 py-2.5 font-body text-sm">Annuler</button>
+            <button type="button" onClick={retirer} className="ml-auto text-brand-muted hover:text-red-400 px-2 py-2.5 font-body text-sm">Retirer</button>
           </div>
         </form>
       )}

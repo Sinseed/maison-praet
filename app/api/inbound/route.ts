@@ -114,7 +114,7 @@ export async function POST(req: Request) {
   const anthropic = new Anthropic()
   try {
     const plan = await analyserTexte(anthropic, { texte: contenu, biens: (biens as BienContexte[]) ?? [], aujourdhui })
-    const res = await appliquerPlan(supa, plan, { courtierId })
+    const res = await appliquerPlan(supa, plan, { courtierId, automatique: true })
     actions = res.actions
     bienId = res.bienId
   } catch (e) {

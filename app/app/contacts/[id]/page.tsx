@@ -92,7 +92,7 @@ export default function FicheContactPage() {
               {dossiers.map((d) => (
                 <Link key={d.id} href={`/app/biens/${d.id}`} className="flex items-center justify-between gap-3 border border-brand-border bg-brand-card p-3 hover:border-brand-gold/40 transition-colors">
                   <div className="min-w-0">
-                    <p className="font-body text-sm text-white truncate">{d.commune}{d.adresse ? ` — ${d.adresse}` : ''}</p>
+                    <p className="font-body text-sm text-white truncate">{d.commune}{d.adresse ? `, ${d.adresse}` : ''}</p>
                     <p className="font-body text-xs text-brand-muted">{TYPE_BIEN_LABELS[d.type as TypeBien] ?? d.type} · {d.statut}</p>
                   </div>
                   {d.role && ROLE_LABELS[d.role] && <span className="shrink-0 font-body text-[10px] uppercase tracking-wider text-brand-gold">{ROLE_LABELS[d.role]}</span>}

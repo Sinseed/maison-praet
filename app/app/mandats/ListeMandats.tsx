@@ -10,8 +10,12 @@ export interface Mandat { id: string; titre: string; suivi: SuiviMandat }
 const RANG = { rouge: 0, orange: 1, vert: 2 } as const
 const normaliser = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 
-export function ListeMandats({ mandats, onEnregistrer }: {
+export function ListeMandats({ mandats, ouvertId = null, editerId = null, onEnregistrer }: {
   mandats: Mandat[]
+  /** Fiche à ouvrir d'emblée (lien depuis l'accueil). */
+  ouvertId?: string | null
+  /** Fiche à ouvrir en saisie (mandat qu'on vient d'ajouter). */
+  editerId?: string | null
   onEnregistrer: (id: string, s: SuiviMandat) => Promise<string | null>
 }) {
   const [q, setQ] = useState('')
@@ -22,16 +26,16 @@ export function ListeMandats({ mandats, onEnregistrer }: {
         const texte = normaliser(`${m.suivi.proprietaire ?? ''} ${m.titre}`)
         return mots.every((mot) => texte.includes(mot))
       })
-      .sort((a, b) => RANG[diagnostiquer(a.suivi).couleur] - RANG[diagnostiquer(b.suivi).couleur] || a.titre.localeCompare(b.titre, 'fr'))
+      .sort((a, b) => Number(b.id === (editerId ?? ouvertId)) - Number(a.id === (editerId ?? ouvertId)) || RANG[diagnostiquer(a.suivi).couleur] - RANG[diagnostiquer(b.suivi).couleur] || a.titre.localeCompare(b.titre, 'fr'))
     return { enCours: visibles.filter((m) => m.suivi.phase !== 'acte'), acte: visibles.filter((m) => m.suivi.phase === 'acte') }
-  }, [mandats, q])
+  }, [mandats, q, ouvertId, editerId])
   const seul = q.trim() !== '' && enCours.length + acte.length === 1
 
   const bloc = (titre: string, liste: Mandat[]) => liste.length > 0 && (
     <section>
       <h2 className="font-display text-xl text-white mb-3">{titre} <span className="font-body text-sm text-brand-muted">{liste.length}</span></h2>
       <div className="space-y-3">
-        {liste.map((m) => <FicheMandat key={`${m.id}-${seul}`} id={m.id} titre={m.titre} suivi={m.suivi} ouvertParDefaut={seul} onEnregistrer={onEnregistrer} />)}
+        {liste.map((m) => <FicheMandat key={`${m.id}-${seul}-${m.id === editerId}`} id={m.id} titre={m.titre} suivi={m.suivi} ouvertParDefaut={seul || m.id === ouvertId || m.id === editerId} editerParDefaut={m.id === editerId} onEnregistrer={onEnregistrer} />)}
       </div>
     </section>
   )
