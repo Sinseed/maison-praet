@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { AlertTriangle, ChevronDown, FolderOpen, Pencil, Phone } from 'lucide-react'
 import { formatCHF, formatDate } from '@/lib/format'
+import { ActionsMandat } from './ActionsMandat'
 import { diagnostiquer, joursDepuis, PHASE_LABELS, type PhaseMandat, type SuiviMandat } from '@/lib/mandats/suivi'
 
 const POINT = { rouge: 'bg-red-500', orange: 'bg-amber-400', vert: 'bg-emerald-500' } as const
@@ -155,6 +156,8 @@ export function FicheMandat({ id, titre, suivi, ouvertParDefaut = false, editerP
               </div>
             ) : null)}
           </div>
+
+          <ActionsMandat bienId={id} />
 
           {Array.isArray(suivi.reponses) && suivi.reponses.length > 0 && (
             <div>
