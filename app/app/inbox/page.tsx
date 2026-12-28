@@ -63,6 +63,7 @@ export default function InboxPage() {
   const [redige, setRedige] = useState(false)
   const [reponse, setReponse] = useState<string | null>(null)
   const [copie, setCopie] = useState(false)
+  const [aFaire, setAFaire] = useState<string | null>(null)
 
   const maj = (patch: Partial<Plan>) => setPlan((p) => (p ? { ...p, ...patch } : p))
 
@@ -79,6 +80,8 @@ export default function InboxPage() {
     setAnalyse(true)
     setErreur(null)
     setResultat(null)
+    setAFaire(null)
+    setReponse(null)
     setPlan(null)
     try {
       const res = await fetch('/api/app/classer', {
@@ -168,7 +171,7 @@ export default function InboxPage() {
       const res = await fetch('/api/app/classer', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ plan: final, appliquer: true }),
+        body: JSON.stringify({ plan: final, appliquer: true, texte }),
       })
       const data = await res.json()
       if (!res.ok) {
@@ -176,6 +179,8 @@ export default function InboxPage() {
         return
       }
       setResultat(data.actions ?? [])
+      setAFaire(data.aFaire || null)
+      if (data.reponse) setReponse(data.reponse)
       setBienId(data.bienId ?? null)
       setPlan(null)
       setTexte('')
@@ -230,6 +235,13 @@ export default function InboxPage() {
         </div>
 
         {erreur && <p className="font-body text-red-400 text-sm">{erreur}</p>}
+
+        {aFaire && (
+          <div className="border border-brand-border bg-brand-card p-5">
+            <p className="font-display text-lg text-white mb-1">À faire maintenant</p>
+            <p className="font-body text-base text-brand-text whitespace-pre-line">{aFaire}</p>
+          </div>
+        )}
 
         {/* Brouillon de réponse — à relire et corriger, rien n'est envoyé */}
         {reponse !== null && (

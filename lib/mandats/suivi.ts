@@ -33,6 +33,8 @@ export interface SuiviMandat {
   prochaine_etape?: string | null
   attention?: string | null
   reponses?: ReponsePrete[] | null
+  /** État d'avant la dernière mise à jour automatique (retour en arrière). */
+  precedent?: { situation: string | null; prochaine_etape: string | null; le: string } | null
 }
 
 export const PHASE_LABELS: Record<PhaseMandat, string> = {

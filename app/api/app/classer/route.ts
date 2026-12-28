@@ -12,10 +12,12 @@
 import { NextResponse } from 'next/server'
 import Anthropic from '@anthropic-ai/sdk'
 import { createClient } from '@/lib/supabase/server'
-import { analyserTexte, appliquerPlan, chargerContexte, type Plan } from '@/lib/inbox/classer-core'
+import { analyserTexte, appliquerPlan, chargerContexte, cloturerTaches, type Plan } from '@/lib/inbox/classer-core'
+import { preparerSuite } from '@/lib/inbox/suite'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
+export const maxDuration = 60
 
 export async function POST(req: Request) {
   const supabase = createClient()
@@ -30,7 +32,23 @@ export async function POST(req: Request) {
   if (body.plan && body.appliquer) {
     try {
       const { actions, bienId } = await appliquerPlan(supabase, body.plan as Plan)
-      return NextResponse.json({ ok: true, actions, bienId })
+      const source = (body.texte as string)?.trim()
+      let aFaire = ''
+      let reponse = ''
+      if (source && bienId && process.env.ANTHROPIC_API_KEY) {
+        try {
+          const client = new Anthropic()
+          for (const t of await cloturerTaches(supabase, client, { texte: source, bienId })) actions.push(`Tâche cochée : ${t}`)
+          const suite = await preparerSuite(supabase, client, { texte: source, bienId })
+          aFaire = suite.a_faire
+          reponse = suite.reponse
+          actions.push(...suite.actions)
+        } catch (e) {
+          console.error('Suite du mail', e)
+          actions.push('Fiche et réponse non préparées : à faire à la main')
+        }
+      }
+      return NextResponse.json({ ok: true, actions, bienId, aFaire, reponse })
     } catch (e) {
       return NextResponse.json({ error: (e as Error).message }, { status: 500 })
     }

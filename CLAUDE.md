@@ -37,6 +37,10 @@ estimer, conformité). Toute nouvelle page s'ajoute à ce menu.
   à chaque dossier. En automatique, un bien sans adresse ne crée pas de dossier
   s'il en existe déjà un ouvert dans la commune (source des anciens doublons).
   Les fusions faites en base sont tracées dans `biens.diagnostic.fusions`.
+- **Suite d'un mail** (`lib/inbox/suite.ts`) : après le classement, réécrit « Où on
+  en est » et « Prochaine étape » de la fiche (ancien état dans `suivi.precedent`),
+  dit quoi faire et rédige la réponse. Jamais d'envoi au client, jamais de
+  changement de prix ou de phase automatique.
 - **`/api/estimation`** (site public) crée une tâche ET envoie un e-mail. Resend
   ne lève pas d'exception : toujours tester `error`.
 

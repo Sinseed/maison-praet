@@ -17,11 +17,14 @@ import { Resend } from 'resend'
 import { createClient } from '@supabase/supabase-js'
 import { SUPABASE_URL } from '@/lib/supabase/config'
 import { analyserTexte, appliquerPlan, chargerContexte, cloturerTaches } from '@/lib/inbox/classer-core'
+import { preparerSuite } from '@/lib/inbox/suite'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
+export const maxDuration = 60
 
 const adresse = (v: string) => (v.match(/<([^>]+)>/)?.[1] ?? v).trim().toLowerCase()
+const echapper = (v: string) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const sansHtml = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
 
 export async function POST(req: Request) {
@@ -131,6 +134,22 @@ export async function POST(req: Request) {
     }
   }
 
+  // Fiche mandat à jour + ce qu'il reste à faire + réponse prête à copier.
+  let aFaire = ''
+  let reponse = ''
+  if (bienId) {
+    try {
+      const suite = await preparerSuite(supa, anthropic, { texte: contenu, bienId })
+      aFaire = suite.a_faire
+      reponse = suite.reponse
+      actions.push(...suite.actions)
+    } catch (e) {
+      // Le mail est déjà classé, mais le courtier doit savoir que la suite manque.
+      console.error('Suite du mail', e)
+      actions.push('Fiche et réponse non préparées : à faire à la main')
+    }
+  }
+
   // 5bis. Pièces jointes → documents du dossier. On saute les images « inline »
   //       (signatures, logos) et on importe les vrais fichiers (PDF, etc.).
   const pjs = Array.isArray(d.attachments) ? (d.attachments as Array<Record<string, unknown>>) : []
@@ -174,16 +193,18 @@ export async function POST(req: Request) {
   //    entièrement via INBOUND_CONFIRM=off pour préserver le quota d'envoi.
   const confirmerActif = process.env.INBOUND_CONFIRM !== 'off' && actions.length > 0
   if (confirmerActif) try {
-    const lignes = actions.map((a) => `<li>${a}</li>`).join('')
-    const lien = bienId ? `https://maisonpraet.ch/app/biens/${bienId}` : 'https://maisonpraet.ch/app'
+    const lignes = actions.map((a) => `<li>${echapper(a)}</li>`).join('')
+    const lien = bienId ? `https://maisonpraet.ch/app/mandats?id=${bienId}` : 'https://maisonpraet.ch/app'
     await resend.emails.send({
       from: 'Maison Praet <noreply@maisonpraet.ch>',
       to: destinataire,
-      subject: `📥 Classé : ${sujet || 'nouvel élément'}`,
+      subject: `${reponse ? 'Réponse prête' : 'Classé'} : ${sujet || 'nouvel élément'}`,
       html: `<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#222;font-size:14px;line-height:1.5;">
-        <p>Ton email transféré a été classé automatiquement :</p>
+        ${aFaire ? `<p style="margin:0 0 4px;"><strong>À faire maintenant</strong></p><p style="margin:0 0 18px;white-space:pre-line;">${echapper(aFaire)}</p>` : ''}
+        ${reponse ? `<p style="margin:0 0 4px;"><strong>Réponse prête, à relire puis copier</strong></p><div style="border-left:3px solid #C9A96E;padding:4px 0 4px 14px;margin:0 0 18px;white-space:pre-line;">${echapper(reponse)}</div>` : ''}
+        <p style="margin:0 0 4px;"><strong>Mis à jour dans ton espace</strong></p>
         <ul>${lignes}</ul>
-        <p><a href="${lien}" style="color:#C9A96E;">Ouvrir dans CourtierOS →</a></p>
+        <p><a href="${lien}" style="color:#C9A96E;">Ouvrir la fiche</a></p>
         <p style="color:#999;font-size:12px;">Vérifie et corrige si besoin dans l'app.</p>
       </div>`,
     })
