@@ -20,6 +20,7 @@ export type Mandat = {
   datereserve?: string // Date de réservation format YYYY-MM (tri : les plus récents en premier)
   video?: string       // Teaser vertical (chemin public, ex. '/videos/attique-prilly.mp4')
   videoPoster?: string // Image d'attente du teaser (obligatoire si video est défini)
+  masque?: boolean     // true = retiré provisoirement du site (annonce en pause), fiche conservée ici
   videoDate?: string   // Date de publication du teaser, format YYYY-MM-DD (requis par Google pour VideoObject)
 }
 
@@ -34,7 +35,7 @@ export type Article = {
 }
 
 // ─── MANDATS ────────────────────────────────────────────────────────────────
-export const MANDATS: Mandat[] = [
+const TOUS_LES_MANDATS: Mandat[] = [
   {
     id: 235, slug: 'studio-sallaz-lausanne', titre: 'Studio 1 pièce', lieu: 'Lausanne',
     prix: "375'000", pieces: '1', surface: '32 m²', terrain: '-', categorie: 'en_vente',
@@ -45,7 +46,7 @@ export const MANDATS: Mandat[] = [
     description: "Dans le quartier résidentiel et verdoyant de La Sallaz, à Lausanne, ce studio d'une pièce occupe le 1er étage d'un petit immeuble de 1984. Un séjour clair de 20 m², une cuisine fermée, une salle de bains, et un balcon ouvert sur un jardin arboré de près de 1'500 m². Cave et place de parc extérieure en droit d'usage exclusif. Un bien compact et bien situé, à deux pas des transports et du CHUV : idéal pour un premier achat ou un investissement, l'appartement étant actuellement loué."
   },
   {
-    id: 234, slug: 'maison-grandvaux', titre: 'Maison individuelle', lieu: 'Grandvaux',
+    id: 234, masque: true, slug: 'maison-grandvaux', titre: 'Maison individuelle', lieu: 'Grandvaux',
     prix: "2'590'000", pieces: '4.5', surface: '173 m²', terrain: "1'582 m²", categorie: 'en_vente',
     img: '/photos/maison-grandvaux/01.jpg',
     photos: [
@@ -590,6 +591,9 @@ export const MANDATS: Mandat[] = [
     description: "Mandat de commercialisation portant sur 2 lots d'une petite promotion résidentielle de 3 appartements à Echallens. Mandat conduit chez Cogestim."
   },
 ]
+
+/** Biens affichés sur le site : tout sauf ceux mis en pause (`masque`). */
+export const MANDATS: Mandat[] = TOUS_LES_MANDATS.filter((m) => !m.masque)
 
 // ─── ARTICLES ───────────────────────────────────────────────────────────────
 export const ARTICLES: Article[] = [
