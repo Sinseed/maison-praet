@@ -68,7 +68,7 @@ function Hero() {
           </p>
 
           <div className="hero-in flex flex-col sm:flex-row gap-4 mb-10 md:mb-16" style={{animationDelay: '0.68s'}}>
-            <a href="#estimation" className="btn-gold group inline-flex items-center gap-3 bg-brand-gold text-brand-dark px-8 py-4 font-body text-sm font-medium tracking-widest uppercase hover:bg-brand-goldLight hover:shadow-[0_0_40px_-8px_rgba(201,169,110,0.6)] transition-all duration-300 justify-center">
+            <a href="/estimation" className="btn-gold group inline-flex items-center gap-3 bg-brand-gold text-brand-dark px-8 py-4 font-body text-sm font-medium tracking-widest uppercase hover:bg-brand-goldLight hover:shadow-[0_0_40px_-8px_rgba(201,169,110,0.6)] transition-all duration-300 justify-center">
               Estimer mon bien<ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
             </a>
             <a href="tel:+41799690191" className="inline-flex items-center gap-3 border border-brand-border text-brand-text px-8 py-4 font-body text-sm tracking-widest uppercase hover:border-brand-gold hover:text-brand-gold transition-all duration-300 justify-center">
