@@ -1,9 +1,11 @@
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Image from 'next/image'
-import { Phone } from 'lucide-react'
+import Link from 'next/link'
+import { ArrowRight, Phone } from 'lucide-react'
 import { ARTICLES } from '../../data'
 import ArticleRenderer from '../../components/ArticleRenderer'
+import { articlesLies } from '@/lib/articles-lies'
 
 // ─── Static params ────────────────────────────────────────────────────────────
 export function generateStaticParams() {
@@ -73,6 +75,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   if (!article) notFound()
 
   const faqItems = extractFAQ(article.contenu)
+  const aLire = articlesLies(article)
 
   const articleSchema = {
     '@context': 'https://schema.org',
@@ -139,7 +142,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               <Phone size={16} /> +41 79 969 01 91
             </a>
             <a
-              href="/#estimation"
+              href="/estimation"
               className="inline-flex items-center gap-3 border border-brand-border text-brand-text px-8 py-4 font-body text-sm tracking-widest uppercase hover:border-brand-gold hover:text-brand-gold transition-colors justify-center"
             >
               Demander une estimation
@@ -157,6 +160,26 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <p className="font-body text-xs text-brand-muted">Courtier certifié USPI · Golay Immobilier SA</p>
           </div>
         </div>
+
+        {/* À lire ensuite */}
+        {aLire.length > 0 && (
+          <nav aria-labelledby="a-lire" className="mt-16">
+            <h2 id="a-lire" className="font-display text-2xl md:text-3xl font-light text-white mb-6">
+              À lire <span className="italic text-brand-gold">ensuite</span>
+            </h2>
+            <div className="space-y-4">
+              {aLire.map((a) => (
+                <Link key={a.slug} href={`/journal/${a.slug}`} className="group flex items-start gap-6 p-6 bg-brand-card border border-brand-border hover:border-brand-gold/30 transition-colors duration-300">
+                  <span className="flex-1">
+                    <span className="block font-body text-xs tracking-widest uppercase text-brand-gold">{a.categorie}</span>
+                    <span className="block font-display text-lg text-white mt-1 leading-snug group-hover:text-brand-gold transition-colors">{a.titre}</span>
+                  </span>
+                  <ArrowRight size={16} className="text-brand-gold shrink-0 mt-2 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              ))}
+            </div>
+          </nav>
+        )}
       </article>
     </div>
   )

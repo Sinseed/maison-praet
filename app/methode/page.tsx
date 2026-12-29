@@ -128,7 +128,7 @@ export default function MethodePage() {
             Si vous envisagez de vendre, le premier rendez-vous est gratuit, sans engagement, et toujours sur place. Vous ne perdez rien à m'inviter à venir voir.
           </p>
           <Link
-            href="/#estimation"
+            href="/estimation"
             className="btn-gold group inline-flex items-center gap-3 bg-brand-gold text-brand-dark px-8 py-4 font-body text-sm font-medium tracking-widest uppercase hover:bg-brand-goldLight transition-all duration-300"
           >
             Prendre rendez-vous
