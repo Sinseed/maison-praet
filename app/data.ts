@@ -83,7 +83,7 @@ const TOUS_LES_MANDATS: Mandat[] = [
   },
   {
     id: 230, slug: 'villa-cuarny', titre: 'Villa contemporaine', lieu: 'Cuarny',
-    prix: "1'490'000", pieces: '4.5', surface: '140 m²', terrain: '-', categorie: 'en_vente',
+    prix: "1'490'000", pieces: '4.5', surface: '146 m²', terrain: '-', categorie: 'vendu', datevente: '2026-12',
     img: '/photos/villa-cuarny/01.jpg',
     photos: [
       '/photos/villa-cuarny/01.jpg','/photos/villa-cuarny/02.jpg','/photos/villa-cuarny/03.jpg','/photos/villa-cuarny/04.jpg','/photos/villa-cuarny/05.jpg','/photos/villa-cuarny/06.jpg','/photos/villa-cuarny/07.jpg','/photos/villa-cuarny/08.jpg','/photos/villa-cuarny/09.jpg','/photos/villa-cuarny/10.jpg','/photos/villa-cuarny/11.jpg','/photos/villa-cuarny/12.jpg','/photos/villa-cuarny/13.jpg','/photos/villa-cuarny/14.jpg'

@@ -65,7 +65,7 @@ export const COMMUNES_SEO: CommuneSEO[] = [
     marche: "Yverdon-les-Bains est le principal centre urbain du nord vaudois. Pôle de formation avec la HEIG-VD et pôle économique avec une zone industrielle active, la ville offre des prix plus accessibles qu'en arc lémanique. Le marché est stable, avec une demande régulière pour les appartements et les maisons de quartier.",
     prix: "Les maisons individuelles se situent entre CHF 900'000.- et CHF 2'500'000.- selon la surface et l'emplacement. Les appartements PPE entre CHF 5'500.- et CHF 7'500.- par m².",
     pointFort: "Accessibilité des prix, demande locative solide, développement urbain en cours",
-    terrain: "J'ai un mandat actif à Yverdon sur une maison individuelle 8.5 pièces. Le nord vaudois demande une connaissance fine des micro-marchés : l'emplacement y joue un rôle encore plus déterminant qu'en arc lémanique."
+    terrain: "J'ai été mandaté à Yverdon pour une maison individuelle de 8.5 pièces. Le nord vaudois demande une connaissance fine des micro-marchés : l'emplacement y joue un rôle encore plus déterminant qu'en arc lémanique."
   },
   {
     slug: 'nyon',
@@ -118,7 +118,7 @@ const COMMUNES_SEO_EXTRA: CommuneSEO[] = [
     marche: "Le Mont-sur-Lausanne est l'une des communes résidentielles les plus appréciées de l'agglomération lausannoise. Perchée sur les hauteurs, elle offre souvent des vues dégagées sur le lac et les Alpes. La demande y est portée par des familles cherchant le calme à quelques minutes du centre de Lausanne. Les villas mitoyennes et les appartements PPE de qualité y trouvent preneur rapidement.",
     prix: "Les villas mitoyennes se négocient entre CHF 1'200'000.- et CHF 1'800'000.-. Les appartements PPE entre CHF 8'000.- et CHF 10'500.- par m².",
     pointFort: "Calme résidentiel, vues dégagées, proximité immédiate de Lausanne",
-    terrain: "J'ai deux mandats actifs au Mont-sur-Lausanne, dont une villa mitoyenne et un appartement PPE. La commune attire une clientèle locale bien informée, ce qui demande une estimation rigoureuse dès le départ."
+    terrain: "J'ai vendu une villa mitoyenne au Mont-sur-Lausanne en 2026, et plusieurs biens avant elle. La commune attire une clientèle locale bien informée, ce qui demande une estimation rigoureuse dès le départ."
   },
   {
     slug: 'epalinges',
@@ -288,7 +288,7 @@ const COMMUNES_SEO_EXTRA: CommuneSEO[] = [
     marche: "Longirod est une commune rurale du Pied du Jura vaudois, sur les hauteurs de La Côte. Elle offre un cadre naturel exceptionnel avec des vues étendues. Le marché y est atypique : des propriétés de caractère dans un environnement préservé, à des prix encore accessibles.",
     prix: "Les appartements de qualité entre CHF 600'000.- et CHF 900'000.-. Les maisons rurales entre CHF 800'000.- et CHF 1'500'000.-.",
     pointFort: "Cadre naturel, vues, tranquillité, prix accessibles",
-    terrain: "J'ai un mandat actif à Longirod sur un appartement 3.5 pièces. Les acheteurs de ce secteur cherchent l'authenticité et la nature, souvent avec un projet de vie différent."
+    terrain: "J'ai vendu un appartement 3.5 pièces à Longirod. Les acheteurs de ce secteur cherchent l'authenticité et la nature, souvent avec un projet de vie différent."
   },
   {
     slug: 'tartegnin',
@@ -298,7 +298,7 @@ const COMMUNES_SEO_EXTRA: CommuneSEO[] = [
     marche: "Tartegnin est un petit village viticole de La Côte au cadre préservé. Sa proximité avec le lac et les vignobles en fait une adresse recherchée par ceux qui veulent La Côte à l'écart des grandes communes. Le marché y est très confidentiel.",
     prix: "Les maisons villageoises entre CHF 1'200'000.- et CHF 2'000'000.- selon l'état et la position.",
     pointFort: "Village viticole préservé, proximité lac, exclusivité",
-    terrain: "J'ai un mandat actif à Tartegnin sur une maison villageoise. Ces biens atypiques nécessitent une présentation soignée et une clientèle ciblée."
+    terrain: "J'ai vendu une maison villageoise à Tartegnin. Ces biens atypiques nécessitent une présentation soignée et une clientèle ciblée."
   },
   {
     slug: 'gilly',
@@ -458,7 +458,7 @@ const COMMUNES_SEO_EXTRA: CommuneSEO[] = [
     marche: "Yvonand est une commune au bord du lac de Neuchâtel dans le nord vaudois. Elle offre un cadre lacustre et tranquille avec des prix encore accessibles par rapport à l'arc lémanique. La demande y est régulière pour les maisons familiales avec terrain.",
     prix: "Les maisons individuelles entre CHF 900'000.- et CHF 1'600'000.-. Les appartements PPE entre CHF 5'500.- et CHF 7'500.- par m².",
     pointFort: "Lac de Neuchâtel, calme, prix accessibles, espace",
-    terrain: "J'ai un mandat actif à Yvonand sur une maison de caractère. Le nord vaudois offre encore des opportunités réelles pour les acheteurs qui ne sont pas contraints par la proximité genevoise."
+    terrain: "J'ai vendu à Yvonand une maison de caractère construite en 1905. Le nord vaudois offre encore des opportunités réelles pour les acheteurs qui ne sont pas contraints par la proximité genevoise."
   },
   {
     slug: 'bursins',
@@ -478,7 +478,7 @@ const COMMUNES_SEO_EXTRA: CommuneSEO[] = [
     marche: "Cuarny est un village du plateau qui domine Yverdon-les-Bains, dans le nord vaudois. Ici la campagne est immédiate et l'ambiance résidentielle et calme, à quelques minutes des commodités d'Yverdon et de la sortie d'autoroute. Le marché y est discret, porté par des familles qui cherchent l'espace et un cadre paisible à des prix nettement inférieurs à l'arc lémanique.",
     prix: "Les villas individuelles et contemporaines se négocient généralement entre CHF 900'000.- et CHF 1'600'000.- selon la surface, l'état et les prestations.",
     pointFort: "Campagne, calme, proximité d'Yverdon, prix accessibles",
-    terrain: "J'ai un mandat actif à Cuarny sur une villa contemporaine de 2019. Le nord vaudois séduit des familles qui privilégient l'espace et la qualité de construction sans la pression de prix de l'arc lémanique."
+    terrain: "J'ai vendu à Cuarny une villa contemporaine de 2019. Le nord vaudois séduit des familles qui privilégient l'espace et la qualité de construction sans la pression de prix de l'arc lémanique."
   },
 ]
 
