@@ -598,6 +598,69 @@ export const MANDATS: Mandat[] = TOUS_LES_MANDATS.filter((m) => !m.masque)
 // ─── ARTICLES ───────────────────────────────────────────────────────────────
 export const ARTICLES: Article[] = [
   {
+    slug: 'valeur-locative-2029-renover-vendre-vaud',
+    titre: "Fin de la valeur locative en 2029 : rénover, vendre ou attendre dans le canton de Vaud ?",
+    chapeau: "La valeur locative disparaît le 1er janvier 2029, et la déduction des travaux avec elle. Ce que cela change pour le prix d'une maison vaudoise et le moment de la vendre.",
+    date: '2026-12-29',
+    categorie: 'Conseils vendeurs',
+    contenu: `La plupart des propriétaires ont retenu une bonne nouvelle : à partir du 1er janvier 2029, ils ne paieront plus d'impôt sur un loyer qu'ils n'encaissent pas. La seconde moitié de la réforme passe plus inaperçue. Les travaux d'entretien du logement que vous habitez ne seront plus déductibles. Pour une maison qui a besoin d'une rénovation, cela compte autant dans une vente que dans une déclaration d'impôt.
+
+## Qu'est-ce qui change exactement le 1er janvier 2029 ?
+
+La valeur locative n'est plus imposée, pour la résidence principale comme pour la résidence secondaire. En contrepartie, les frais d'entretien du logement occupé par son propriétaire ne se déduisent plus, ni à l'impôt fédéral, ni à l'impôt cantonal et communal. Le Conseil fédéral a fixé cette date le 1er avril 2026, après le oui du peuple en septembre 2025.
+
+Les intérêts hypothécaires suivent le même chemin. Une exception est prévue pour un premier achat : un couple marié pourra déduire jusqu'à CHF 10'000.- d'intérêts la première année, une personne seule CHF 5'000.-, puis un montant qui diminue sur dix ans.
+
+Deux points restent ouverts. Les cantons peuvent conserver une déduction pour les travaux d'économie d'énergie, au plus tard jusqu'en 2050. Le Conseil d'État vaudois a dit qu'il envisageait de le faire, mais aucune loi n'est votée à ce jour. Ils pourront aussi créer un impôt sur les résidences secondaires. Si vous possédez un chalet ou un pied-à-terre, gardez ce sujet à l'œil.
+
+## Jusqu'à quand puis-je déduire mes travaux dans le canton de Vaud ?
+
+Jusqu'à la période fiscale 2028 comprise. Dans le canton de Vaud, c'est en principe la date de la facture qui compte, pas celle du paiement. Des travaux exécutés à l'automne 2028 et facturés en février 2029 risquent donc d'arriver trop tard.
+
+Encore faut-il que ce soit de l'entretien. Remplacer une cuisine usée par une cuisine de même standard, refaire une toiture ou changer des fenêtres entre en règle générale dans cette catégorie. Agrandir le séjour ou créer une piscine, non : ces dépenses apportent une plus-value. Elles ne réduisent pas le revenu imposable, mais elles peuvent compter le jour de la vente dans le calcul de l'[impôt sur le gain immobilier](/journal/impot-gain-immobilier-vaud). Conservez toutes vos factures, dans les deux cas.
+
+Un conseil de calendrier : 2028 sera chargée. Beaucoup de propriétaires auront la même idée au même moment, et les bons artisans ne se multiplieront pas. Un chantier sérieux se prépare en 2027.
+
+## Que vaut cette déduction pour l'acheteur d'une maison à rénover ?
+
+Prenons un exemple, construit pour l'explication. Une villa des années 1970 dans le Jorat, saine, jamais vraiment rénovée. L'acquéreur prévoit CHF 150'000.- de travaux, dont CHF 120'000.- reconnus comme de l'entretien. Avec un taux marginal de 35%, une hypothèse à adapter à chaque situation, la déduction allège ses impôts d'environ CHF 42'000.-.
+
+S'il achète en 2027 et que ses travaux sont facturés avant la fin de 2028, il peut en principe compter sur cette somme. S'il achète la même maison en 2029, elle a disparu, à l'exception peut-être d'une part liée à l'énergie. Le chantier, lui, coûte toujours CHF 150'000.-.
+
+Un acheteur attentif fera ce calcul. Et il le fera figurer dans son offre.
+
+## Les maisons à rénover vont-elles perdre de la valeur ?
+
+Personne ne peut l'affirmer aujourd'hui, et je me méfie de ceux qui donnent un chiffre pour votre rue. Les analystes d'UBS estiment que la réforme pourrait soutenir les prix dans leur ensemble, de l'ordre de 2 à 3%, tout en creusant d'environ 5 points l'écart entre les biens neufs et les biens anciens à assainir. C'est une prévision à l'échelle suisse, pas une estimation de votre maison.
+
+La direction me paraît pourtant logique. Un bien rénové profite de la suppression de l'impôt sans perdre grand-chose. Un bien à rénover perd un argument.
+
+L'emplacement continuera de peser lourd. Une maison à rafraîchir avec vue sur le lac à Lutry trouvera toujours des amateurs. À quinze kilomètres du lac, sur une route passante, l'état du bâtiment prendra davantage de place dans la discussion.
+
+## Faut-il rénover avant de vendre pour profiter de la déduction ?
+
+Rarement, si la vente est votre seul but. Une rénovation complète avant une mise en vente coûte du temps, de l'énergie, et vous oblige à choisir une cuisine pour quelqu'un que vous ne connaissez pas. La déduction n'efface qu'une partie de la dépense. J'explique ailleurs [quels travaux se justifient avant une vente](/journal/faut-il-renover-avant-de-vendre) : ce sont souvent les plus modestes.
+
+Si vous comptez rester dix ans, la réponse s'inverse. Une toiture en fin de vie ou des fenêtres d'origine devront être changées de toute façon. Autant le faire pendant que la déduction existe, en répartissant les factures sur 2027 et 2028 si le montant est important. Votre fiduciaire vous dira quelle répartition est la plus favorable.
+
+Regardez aussi le chauffage. La nouvelle loi vaudoise sur l'énergie entre en vigueur le 1er janvier 2027 : une chaudière à mazout ou à gaz en fin de vie ne pourra plus être remplacée à l'identique. Les bâtiments construits avant 1986 devront disposer d'un [CECB](/journal/cecb-obligatoire-vente-vaud) d'ici à 2032, même sans projet de vente. Les subventions se demandent avant le début des travaux, jamais après.
+
+## Vendre avant 2029 ou attendre ?
+
+Votre projet de vie passe avant le calendrier fiscal. On ne quitte pas une maison qu'on aime pour une déduction.
+
+En revanche, si vous pensez déjà vendre dans les trois prochaines années et que votre maison demande de gros travaux, 2027 me semble un meilleur moment que 2029. Votre acquéreur aura encore le temps d'acheter, d'obtenir ses devis et de faire facturer son chantier avant l'échéance. Cette fenêtre se referme plus tôt qu'on ne le croit : une vente conclue à l'automne 2028 ne laisse presque rien.
+
+Si votre bien est récent ou déjà rénové, rien ne presse. La réforme joue plutôt en votre faveur.
+
+Dans tous les cas, la première étape est la même : connaître la valeur de votre maison dans son état actuel, et ce que coûterait sa remise en état. Avec ces deux chiffres, la décision devient beaucoup plus simple. Je les établis volontiers avec vous, sur place.
+
+Cet article présente les règles connues à fin décembre 2026. Il ne remplace pas l'avis de votre fiduciaire ou de l'administration fiscale.
+
+Thomas Praet, courtier immobilier à Lausanne. Pour toute question sur votre projet immobilier en Suisse romande, je suis disponible au 079 969 01 91 ou via maisonpraet.ch.`,
+    cta: "Votre maison a besoin de travaux et vous hésitez entre rénover et vendre ? Je vous donne sa valeur actuelle et un avis franc sur le bon moment."
+  },
+  {
     slug: 'estimer-son-bien-canton-de-vaud',
     titre: 'Comment estimer la valeur de votre bien dans le Canton de Vaud',
     chapeau: "Valeur intrinsèque, valeur de rendement, valeur vénale : trois approches complémentaires pour fixer un prix juste. Voici comment un courtier professionnel procède.",
