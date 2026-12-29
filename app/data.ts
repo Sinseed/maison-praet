@@ -609,9 +609,9 @@ export const ARTICLES: Article[] = [
 
 La valeur locative n'est plus imposée, pour la résidence principale comme pour la résidence secondaire. En contrepartie, les frais d'entretien du logement occupé par son propriétaire ne se déduisent plus, ni à l'impôt fédéral, ni à l'impôt cantonal et communal. Le Conseil fédéral a fixé cette date le 1er avril 2026, après le oui du peuple en septembre 2025.
 
-Les intérêts hypothécaires suivent le même chemin. Une exception est prévue pour un premier achat : un couple marié pourra déduire jusqu'à CHF 10'000.- d'intérêts la première année, une personne seule CHF 5'000.-, puis un montant qui diminue sur dix ans.
+Les intérêts hypothécaires suivent le même chemin. Une exception est prévue pour un premier achat : un couple marié pourra déduire jusqu'à CHF 10'000.- d'intérêts au départ, une personne seule CHF 5'000.-. Ce plafond baisse ensuite d'un dixième par an, pendant dix ans.
 
-Deux points restent ouverts. Les cantons peuvent conserver une déduction pour les travaux d'économie d'énergie, au plus tard jusqu'en 2050. Le Conseil d'État vaudois a dit qu'il envisageait de le faire, mais aucune loi n'est votée à ce jour. Ils pourront aussi créer un impôt sur les résidences secondaires. Si vous possédez un chalet ou un pied-à-terre, gardez ce sujet à l'œil.
+Deux points restent ouverts. Les cantons peuvent conserver une déduction pour les travaux d'économie d'énergie, au plus tard jusqu'en 2050. Le Conseil d'État vaudois a dit qu'il envisageait de le faire, mais aucune loi n'est votée à ce jour. Ils pourront aussi créer un impôt sur les résidences secondaires, une idée à laquelle le Conseil d'État vaudois s'est jusqu'ici montré défavorable. Si votre chalet se trouve dans un autre canton, renseignez-vous sur place.
 
 ## Jusqu'à quand puis-je déduire mes travaux dans le canton de Vaud ?
 
@@ -623,9 +623,9 @@ Un conseil de calendrier : 2028 sera chargée. Beaucoup de propriétaires auront
 
 ## Que vaut cette déduction pour l'acheteur d'une maison à rénover ?
 
-Prenons un exemple, construit pour l'explication. Une villa des années 1970 dans le Jorat, saine, jamais vraiment rénovée. L'acquéreur prévoit CHF 150'000.- de travaux, dont CHF 120'000.- reconnus comme de l'entretien. Avec un taux marginal de 35%, une hypothèse à adapter à chaque situation, la déduction allège ses impôts d'environ CHF 42'000.-.
+Prenons un exemple, construit pour l'explication. Une villa des années 1970 dans le Jorat, saine, jamais vraiment rénovée. L'acquéreur prévoit CHF 150'000.- de travaux, dont CHF 120'000.- reconnus comme de l'entretien. Avec un taux marginal de 35%, une hypothèse à adapter à chaque situation, la déduction allège ses impôts de CHF 42'000.- au maximum. Le gain réel sera un peu plus faible : une déduction forfaitaire existe déjà sans travaux, et le taux diminue lorsque le montant déduit est important.
 
-S'il achète en 2027 et que ses travaux sont facturés avant la fin de 2028, il peut en principe compter sur cette somme. S'il achète la même maison en 2029, elle a disparu, à l'exception peut-être d'une part liée à l'énergie. Le chantier, lui, coûte toujours CHF 150'000.-.
+S'il achète en 2027 et que ses travaux sont facturés avant la fin de 2028, il peut en principe compter sur l'essentiel de cette somme. S'il achète la même maison en 2029, l'avantage a disparu, à l'exception peut-être d'une part liée à l'énergie. Le chantier, lui, coûte toujours CHF 150'000.-.
 
 Un acheteur attentif fera ce calcul. Et il le fera figurer dans son offre.
 
@@ -633,7 +633,7 @@ Un acheteur attentif fera ce calcul. Et il le fera figurer dans son offre.
 
 Personne ne peut l'affirmer aujourd'hui, et je me méfie de ceux qui donnent un chiffre pour votre rue. Les analystes d'UBS estiment que la réforme pourrait soutenir les prix dans leur ensemble, de l'ordre de 2 à 3%, tout en creusant d'environ 5 points l'écart entre les biens neufs et les biens anciens à assainir. C'est une prévision à l'échelle suisse, pas une estimation de votre maison.
 
-La direction me paraît pourtant logique. Un bien rénové profite de la suppression de l'impôt sans perdre grand-chose. Un bien à rénover perd un argument.
+La direction me paraît pourtant logique. Un bien rénové profite de la suppression de l'impôt sans perdre grand-chose. Un bien à rénover perd un argument. L'acheteur très endetté est à part : il perd aussi la déduction de ses intérêts, quel que soit l'état de la maison.
 
 L'emplacement continuera de peser lourd. Une maison à rafraîchir avec vue sur le lac à Lutry trouvera toujours des amateurs. À quinze kilomètres du lac, sur une route passante, l'état du bâtiment prendra davantage de place dans la discussion.
 
@@ -643,7 +643,7 @@ Rarement, si la vente est votre seul but. Une rénovation complète avant une mi
 
 Si vous comptez rester dix ans, la réponse s'inverse. Une toiture en fin de vie ou des fenêtres d'origine devront être changées de toute façon. Autant le faire pendant que la déduction existe, en répartissant les factures sur 2027 et 2028 si le montant est important. Votre fiduciaire vous dira quelle répartition est la plus favorable.
 
-Regardez aussi le chauffage. La nouvelle loi vaudoise sur l'énergie entre en vigueur le 1er janvier 2027 : une chaudière à mazout ou à gaz en fin de vie ne pourra plus être remplacée à l'identique. Les bâtiments construits avant 1986 devront disposer d'un [CECB](/journal/cecb-obligatoire-vente-vaud) d'ici à 2032, même sans projet de vente. Les subventions se demandent avant le début des travaux, jamais après.
+Regardez aussi le chauffage. La nouvelle loi vaudoise sur l'énergie entre en vigueur le 1er janvier 2027 : sauf période transitoire en début d'année, une chaudière à mazout ou à gaz en fin de vie ne pourra plus être remplacée à l'identique. Les bâtiments construits avant 1986 devront disposer d'un [CECB](/journal/cecb-obligatoire-vente-vaud) d'ici au 31 décembre 2031, même sans projet de vente, sauf s'ils portent un label comme Minergie. Les subventions se demandent avant le début des travaux, jamais après.
 
 ## Vendre avant 2029 ou attendre ?
 
