@@ -38,7 +38,7 @@ export type Article = {
 const TOUS_LES_MANDATS: Mandat[] = [
   {
     id: 235, slug: 'studio-sallaz-lausanne', titre: 'Studio 1 pièce', lieu: 'Lausanne',
-    prix: "375'000", pieces: '1', surface: '32 m²', terrain: '-', categorie: 'en_vente',
+    prix: "375'000", pieces: '1', surface: '32 m²', terrain: '-', categorie: 'reserve', datereserve: '2026-12',
     img: '/photos/studio-sallaz-lausanne/01.jpg',
     photos: [
       '/photos/studio-sallaz-lausanne/01.jpg','/photos/studio-sallaz-lausanne/02.jpg','/photos/studio-sallaz-lausanne/03.jpg','/photos/studio-sallaz-lausanne/04.jpg','/photos/studio-sallaz-lausanne/05.jpg'
@@ -56,7 +56,7 @@ const TOUS_LES_MANDATS: Mandat[] = [
   },
   {
     id: 233, slug: 'appartement-bethusy-lausanne', titre: 'Appartement 2 pièces', lieu: 'Lausanne',
-    prix: "560'000", pieces: '2', surface: '44 m²', terrain: '-', categorie: 'en_vente',
+    prix: "560'000", pieces: '2', surface: '44 m²', terrain: '-', categorie: 'reserve', datereserve: '2026-12',
     img: '/photos/appartement-bethusy-lausanne/01.jpg',
     photos: [
       '/photos/appartement-bethusy-lausanne/01.jpg','/photos/appartement-bethusy-lausanne/02.jpg','/photos/appartement-bethusy-lausanne/03.jpg','/photos/appartement-bethusy-lausanne/04.jpg','/photos/appartement-bethusy-lausanne/05.jpg','/photos/appartement-bethusy-lausanne/06.jpg','/photos/appartement-bethusy-lausanne/07.jpg','/photos/appartement-bethusy-lausanne/08.jpg'
@@ -92,7 +92,7 @@ const TOUS_LES_MANDATS: Mandat[] = [
   },
   {
     id: 229, slug: 'attique-prilly', titre: 'Attique 3.5 pièces', lieu: 'Prilly',
-    prix: "1'350'000", pieces: '3.5', surface: '92 m²', terrain: '-', categorie: 'en_vente',
+    prix: "1'350'000", pieces: '3.5', surface: '92 m²', terrain: '-', categorie: 'reserve', datereserve: '2026-12',
     img: '/photos/prilly-attique/01-terrasse-couchant.jpg',
     video: '/videos/attique-prilly.mp4',
     videoPoster: '/videos/attique-prilly-poster.jpg',
@@ -217,7 +217,7 @@ const TOUS_LES_MANDATS: Mandat[] = [
     description: "Villa jumelée de 5.5 pièces à Cossonay-Ville, avec vue dégagée sur le Jura et les Alpes. Jardin plat, véranda, calme absolu en bordure de campagne. Brochure et visite sur demande."
   },
   {
-    id: 1, slug: 'maison-yverdon', titre: 'Maison individuelle', lieu: 'Yverdon-les-Bains',
+    id: 1, masque: true, slug: 'maison-yverdon', titre: 'Maison individuelle', lieu: 'Yverdon-les-Bains',
     prix: "2'190'000", pieces: '8.5', surface: '240 m²', terrain: "1'260 m²", categorie: 'en_vente',
     img: '/photos/yverdon/drone_coucher.jpg',
     video: '/videos/maison-yverdon.mp4',
@@ -228,13 +228,13 @@ const TOUS_LES_MANDATS: Mandat[] = [
   },
   {
     id: 19, slug: 'maison-riex', titre: 'Maison vigneronne', lieu: 'Riex, Lavaux',
-    prix: "1'250'000", pieces: '2.5', surface: '100 m²', terrain: '39 m²', categorie: 'en_vente',
+    prix: "1'090'000", pieces: '2.5', surface: '100 m²', terrain: '39 m²', categorie: 'en_vente',
     img: '/photos/riex/drone-facade.jpg',
     video: '/videos/maison-riex.mp4',
     videoPoster: '/videos/maison-riex-poster.jpg',
     videoDate: '2026-08-20',
     photos: ['/photos/riex/drone-facade.jpg','/photos/riex/drone-lac-panorama.jpg','/photos/riex/drone-lac-alpes.jpg','/photos/riex/drone-village.jpg','/photos/riex/salon.jpg','/photos/riex/cuisine.jpg','/photos/riex/salle-de-bains.jpg','/photos/riex/sauna.jpg','/photos/riex/sauna-douche.jpg'],
-    description: "Au coeur du village de Riex, dans le périmètre UNESCO de Lavaux, cette maison vigneronne de 1680 entièrement rénovée en 1989 déploie ses 100 m² habitables sur quatre niveaux. Séjour lumineux avec double hauteur, cuisine ouverte avec accès balcon, chambre au dernier étage avec vide sur séjour et salle de bains moderne sous vélux. Sauna privatif au sous-sol, deux places de parking couvert. La porte de la façade sud est classée monument historique. Vue sur les toits, le lac Léman et les Alpes."
+    description: "Depuis les fenêtres, les toits de Riex, le lac Léman, puis les Alpes. Au coeur du village, dans le périmètre UNESCO de Lavaux, cette maison vigneronne rénovée en 1989 déploie ses 100 m² habitables sur quatre niveaux. Séjour lumineux avec double hauteur, cuisine ouverte avec accès balcon, chambre au dernier étage avec vide sur séjour et salle de bains sous vélux. Sauna privatif au sous-sol. Deux places de parc couvertes en sus, CHF 80'000.- les deux."
   },
   {
     id: 20, slug: 'villa-granges-veveyse', titre: 'Villa individuelle', lieu: 'Granges (Veveyse)',
